@@ -505,11 +505,11 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURAZIONE: INSERISCI QUI IL TUO CLIENT ID DI SPOTIFY
+    // 1. CONFIGURAZIONE CLIENT ID DI SPOTIFY
     // =========================================================================
-    const SPOTIFY_CLIENT_ID = "INSERISCI_QUI_IL_TUO_CLIENT_ID";
+    const SPOTIFY_CLIENT_ID = "1b60e3cb5adf4d49a98bc5ede586ca8f";
     // Deve corrispondere esattamente a uno dei Redirect URI nella Spotify Dashboard
-    // (es. https://tuodominio.it/index.html oppure http://127.0.0.1:5500/index.html)
+    // (es. https://mywrapped.onrender.com/)
     const REDIRECT_URI = window.location.origin + window.location.pathname;
     const SCOPES = [
       "user-top-read",
@@ -616,7 +616,6 @@
       }
 
       saveTokens(data);
-      // Pulisce il parametro ?code= dall'URL
       window.history.replaceState({}, document.title, REDIRECT_URI);
     }
 
@@ -746,7 +745,6 @@
     function computeTopGenres(artists) {
       const counts = new Map();
       artists.forEach((artist, idx) => {
-        // Peso maggiore per i primi artisti in classifica
         const weight = Math.max(1, artists.length - idx);
         (artist.genres || []).forEach((g) => {
           counts.set(g, (counts.get(g) || 0) + weight);
@@ -793,7 +791,6 @@
         .slice(0, 20)
         .reduce((acc, t) => acc + (t.duration_ms || 0), 0);
 
-      // KPI
       el("kpiTopArtist").textContent = topArtist ? topArtist.name : "Nessun dato";
       el("kpiTopArtistSub").textContent = topArtist
         ? `Generi: ${(topArtist.genres || []).slice(0, 2).join(", ") || "N/D"}`
@@ -812,7 +809,6 @@
       el("kpiDuration").textContent = formatDuration(totalMs);
       el("kpiRecentCount").textContent = `Recenti caricati: ${recentTracks.length} brani`;
 
-      // Artisti
       el("artistsCountLabel").textContent = `${filteredArtists.length} risultati · ${RANGE_LABELS[currentRange]}`;
       el("artistsGrid").innerHTML = filteredArtists.map((artist) => {
         const realRank = allArtists.findIndex((x) => x.id === artist.id) + 1;
@@ -828,7 +824,6 @@
         `;
       }).join("") || `<p style="color:var(--muted);">Nessun artista corrisponde al filtro.</p>`;
 
-      // Generi
       el("genresWrap").innerHTML = topGenres.slice(0, 12).map((g, i) => `
         <div class="genre-chip">
           <span>#${i + 1}</span>
@@ -836,14 +831,11 @@
         </div>
       `).join("") || `<p style="color:var(--muted);">Nessun genere disponibile.</p>`;
 
-      // Top Brani
       el("tracksCountLabel").textContent = `${filteredTracks.length} brani`;
       el("tracksList").innerHTML = renderTrackRows(filteredTracks, allTracks);
 
-      // Recenti
       el("recentList").innerHTML = renderTrackRows(recentTracks, recentTracks, true);
 
-      // Scheda riepilogativa
       const who = currentProfile?.display_name ? `${currentProfile.display_name} · ` : "";
       el("posterTitle").textContent = `${who}${RANGE_LABELS[currentRange]}`;
       el("posterArtists").innerHTML = allArtists.slice(0, 5)
@@ -938,4 +930,3 @@
   </script>
 </body>
 </html>
-
