@@ -3,1359 +3,939 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyWrapped Live — Il tuo Wrapped tutto l'anno</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Montserrat -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Montserrat"', 'sans-serif'],
-          },
-          colors: {
-            spotify: '#1DB954',
-            spotifyLight: '#1ed760',
-          },
-          animation: {
-            'blob': 'blob 10s infinite',
-            'float': 'float 4s ease-in-out infinite',
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'slide-up': 'slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'pop-in': 'popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
-          },
-          keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(30px, -40px) scale(1.12)' },
-              '66%': { transform: 'translate(-25px, 25px) scale(0.92)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            },
-            slideUp: {
-              '0%': { opacity: 0, transform: 'translateY(24px)' },
-              '100%': { opacity: 1, transform: 'translateY(0)' },
-            },
-            popIn: {
-              '0%': { opacity: 0, transform: 'scale(0.88)' },
-              '100%': { opacity: 1, transform: 'scale(1)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Live Wrapped — Statistiche Spotify in Tempo Reale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-2: #1e1e26;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --green: #1db954;
+      --pink: #ff4fd8;
+      --lime: #c8ff2e;
+      --violet: #7c3aed;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #070709;
-      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 79, 216, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(29, 185, 84, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(124, 58, 237, 0.22), transparent 45%);
     }
 
-    .glass {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    h1, h2, h3, .wrapped-font {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -0.02em;
     }
 
-    .glass-dark {
-      background: rgba(10, 10, 14, 0.78);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
     }
 
-    /* Sfondi dinamici per le 7 Stories */
-    .bg-story-0 { background: radial-gradient(circle at 20% 20%, #7c3aed 0%, #111827 55%, #070709 100%); }
-    .bg-story-1 { background: linear-gradient(145deg, #1DB954 0%, #064e3b 45%, #09090b 100%); }
-    .bg-story-2 { background: linear-gradient(155deg, #ec4899 0%, #6d28d9 52%, #09090b 100%); }
-    .bg-story-3 { background: linear-gradient(145deg, #f97316 0%, #be123c 50%, #09090b 100%); }
-    .bg-story-4 { background: linear-gradient(150deg, #06b6d4 0%, #3b82f6 45%, #09090b 100%); }
-    .bg-story-5 { background: linear-gradient(145deg, #a855f7 0%, #ec4899 48%, #f59e0b 100%); }
-    .bg-story-6 { background: linear-gradient(160deg, #09090b 0%, #1e1b4b 45%, #064e3b 100%); }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: #ffffff;
-      border-radius: 9999px;
-      width: 0%;
-      transition: width 0.1s linear;
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: rgba(20, 20, 24, 0.8);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 28px;
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #1DB954; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green), var(--lime));
+      color: #09090b;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .user-pill img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #27272a;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--green);
+      color: #07130b;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover { background: #22d361; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 56px 20px;
+      background: linear-gradient(145deg, rgba(255, 79, 216, 0.14), rgba(124, 58, 237, 0.16), rgba(29, 185, 84, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .segmented button {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .segmented button.active {
+      background: var(--lime);
+      color: #09090b;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      opacity: 0.18;
+      background: var(--accent, var(--pink));
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .artist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .artist-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #27272a;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(200, 255, 46, 0.16);
+      color: var(--lime);
+      width: fit-content;
+    }
+
+    .genres-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .genre-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .genre-chip strong {
+      color: var(--pink);
+    }
+
+    .tracks-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .track-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 36px 48px 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .track-row img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #27272a;
+    }
+
+    .track-title { font-weight: 700; }
+    .track-artist { font-size: 0.85rem; color: var(--muted); }
+    .track-meta { font-size: 0.85rem; color: var(--muted); text-align: right; }
+
+    .wrapped-poster {
+      margin-top: 36px;
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #1a103c 0%, #3b0d4c 48%, #0b3b24 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .poster-box ol {
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .alert {
+      background: rgba(255, 79, 216, 0.12);
+      border: 1px solid rgba(255, 79, 216, 0.4);
+      color: #ffd6f6;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="font-sans min-h-screen antialiased selection:bg-spotify selection:text-black">
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl glass-dark shadow-2xl border border-white/15 flex items-center gap-3 text-sm font-semibold max-w-[92vw]">
-    <i id="toast-icon" class="fa-solid fa-circle-info text-spotify"></i>
-    <span id="toast-msg">Notifica</span>
-  </div>
-
-  <!-- Audio per anteprime brani Spotify -->
-  <audio id="preview-audio" preload="none"></audio>
-
-  <!-- ==================== 1. SCHERMATA INIZIALE (ACCESSO + CLIENT ID AD OGNI VISITA) ==================== -->
-  <section id="view-login" class="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden">
-    <!-- Sfondo animato -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-purple-600/35 rounded-full blur-3xl animate-blob"></div>
-      <div class="absolute top-1/3 -right-20 w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-spotify/25 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
-      <div class="absolute -bottom-24 left-1/4 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-pink-600/30 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
-    </div>
-
-    <div class="relative z-10 w-full max-w-xl glass-dark rounded-[2rem] p-6 sm:p-9 shadow-2xl border border-white/15 animate-slide-up">
-      <!-- Logo & Titolo -->
-      <div class="flex items-center justify-center gap-3 mb-5">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-spotify via-emerald-400 to-teal-500 flex items-center justify-center shadow-lg shadow-spotify/30 rotate-3">
-          <i class="fa-solid fa-wave-square text-black text-2xl"></i>
-        </div>
-        <div class="text-left">
-          <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight leading-none">
-            MyWrapped <span class="text-transparent bg-clip-text bg-gradient-to-r from-spotify via-emerald-300 to-pink-400">Live</span>
-          </h1>
-          <p class="text-xs text-zinc-400 font-medium mt-1">Il tuo Wrapped sempre aggiornato, tutto l'anno.</p>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">W</div>
+        <div>
+          <div class="wrapped-font" style="font-size: 1.1rem;">LIVE WRAPPED</div>
+          <div style="font-size: 0.78rem; color: var(--muted);">Statistiche reali da Spotify Web API</div>
         </div>
       </div>
 
-      <p class="text-center text-zinc-300 text-sm leading-relaxed mb-6">
-        Controlla i tuoi <strong class="text-white">artisti #1</strong>, i <strong class="text-white">brani più ascoltati</strong> e la tua <strong class="text-white">aura musicale</strong> su 4 settimane, 6 mesi o di sempre senza aspettare novembre.
-      </p>
-
-      <!-- Avviso ambiente (file:// o iframe sandboxato) -->
-      <div id="env-warning-box" class="hidden mb-5 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs space-y-2">
-        <div class="font-extrabold flex items-center gap-2 text-amber-300">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span id="env-warning-title">Attenzione all'ambiente di esecuzione</span>
-        </div>
-        <p id="env-warning-desc" class="leading-relaxed text-amber-100/90"></p>
-        <p class="text-[11px] text-amber-200/80">
-          Puoi comunque usare subito <strong>Prova la Demo</strong> qui sotto senza alcun limite.
-        </p>
-      </div>
-
-      <!-- Inserimento Client ID richiesto a ogni ingresso -->
-      <div class="bg-black/45 p-4 sm:p-5 rounded-2xl border border-white/10 mb-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <label for="entry-client-id" class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">
-            <i class="fa-solid fa-key text-spotify"></i>
-            Spotify Client ID (richiesto a ogni accesso)
-          </label>
-          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300">Nuova sessione</span>
-        </div>
-
-        <input
-          id="entry-client-id"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Incolla o digita qui il tuo Spotify Client ID..."
-          class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-spotify font-mono text-xs sm:text-sm transition-colors"
-        />
-
-        <!-- Box Redirect URI -->
-        <div class="pt-1 space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 font-semibold">
-            <span>Redirect URI da inserire su Spotify Dashboard:</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <code id="redirect-uri-display" class="flex-1 text-[11px] bg-zinc-950 px-3 py-2 rounded-xl text-emerald-400 border border-white/5 break-all font-mono"></code>
-            <button id="btn-copy-uri" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer" title="Copia Redirect URI">
-              <i class="fa-regular fa-copy mr-1"></i>Copia
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pulsanti Accedi con Spotify & Prova la Demo -->
-      <div class="space-y-3">
-        <button id="btn-login-spotify" type="button" class="w-full py-4 px-6 rounded-2xl bg-spotify hover:bg-spotifyLight active:scale-[0.98] text-black font-display font-extrabold text-base sm:text-lg transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-3 cursor-pointer">
-          <i class="fa-brands fa-spotify text-2xl"></i>
+      <div id="authArea" class="flex">
+        <button id="loginBtn" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
           Accedi con Spotify
         </button>
-
-        <button id="btn-demo-mode" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 hover:opacity-95 active:scale-[0.98] text-white font-display font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-fuchsia-500/20 flex items-center justify-center gap-3 cursor-pointer">
-          <i class="fa-solid fa-sparkles"></i>
-          Prova la Demo
-        </button>
-      </div>
-
-      <!-- Guida rapida -->
-      <details class="mt-5 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-xs text-zinc-300">
-        <summary class="font-bold text-white cursor-pointer flex items-center gap-2 select-none">
-          <i class="fa-solid fa-circle-question text-spotify"></i>
-          Come ottenere e usare il Client ID su Spotify for Developers
-        </summary>
-        <ol class="mt-2.5 space-y-1.5 list-decimal list-inside text-zinc-400 leading-relaxed">
-          <li>Accedi a <strong class="text-zinc-200">developer.spotify.com/dashboard</strong> e crea una nuova app (spunta <strong class="text-zinc-200">Web API</strong>).</li>
-          <li>In <strong class="text-zinc-200">Settings → Redirect URIs</strong> aggiungi esattamente l'indirizzo mostrato sopra e clicca <strong class="text-zinc-200">Save</strong>.</li>
-          <li>In <strong class="text-zinc-200">Settings → User Management</strong> aggiungi nome ed email del tuo account Spotify se l'app è in modalità Development.</li>
-          <li>Copia il <strong class="text-zinc-200">Client ID</strong>, incollalo nel campo qui sopra e clicca <strong class="text-zinc-200">Accedi con Spotify</strong>.</li>
-        </ol>
-      </details>
-
-      <div class="mt-5 flex items-center justify-center gap-4 text-[11px] text-zinc-500 font-medium">
-        <span><i class="fa-solid fa-shield-halved text-spotify mr-1"></i>OAuth 2.0 PKCE</span>
-        <span>•</span>
-        <span><i class="fa-solid fa-key mr-1 text-amber-400"></i>Client ID Fresh ad ogni visita</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. SCHERMATA PRINCIPALE (APP HEADER + STORIES / DASHBOARD) ==================== -->
-  <div id="view-app" class="hidden min-h-screen flex flex-col">
-    <!-- Top Bar Persistente -->
-    <header class="sticky top-0 z-40 glass-dark border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand & Utente -->
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-spotify to-teal-500 flex items-center justify-center text-black font-black shadow-md shadow-spotify/20">
-            <i class="fa-solid fa-wave-square"></i>
-          </div>
-          <div class="leading-tight">
-            <div class="font-display font-extrabold text-sm sm:text-base flex items-center gap-2">
-              MyWrapped Live
-              <span id="mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 uppercase tracking-wider">Demo</span>
-            </div>
-            <div id="header-user-name" class="text-[11px] text-zinc-400 truncate max-w-[140px] sm:max-w-[200px]">Utente Demo</div>
-          </div>
-        </div>
-
-        <!-- Selettore Temporale -->
-        <div class="flex items-center bg-black/50 p-1 rounded-2xl border border-white/10 order-3 w-full sm:w-auto sm:order-2 justify-between sm:justify-center">
-          <button data-range="short_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-            4 settimane
-          </button>
-          <button data-range="medium_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-            6 mesi
-          </button>
-          <button data-range="long_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-            Di sempre
-          </button>
-        </div>
-
-        <!-- Azioni: Cambia Client ID + Toggle Vista + Esci -->
-        <div class="flex items-center gap-2 order-2 sm:order-3">
-          <button id="btn-open-change-client" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Cambia o reinserisci Client ID">
-            <i class="fa-solid fa-key text-amber-400"></i>
-            <span class="hidden md:inline">Cambia Client ID</span>
-          </button>
-          <button id="btn-toggle-view" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
-            <i id="toggle-view-icon" class="fa-solid fa-table-list text-spotify"></i>
-            <span id="toggle-view-text" class="hidden sm:inline">Tutta la classifica</span>
-          </button>
-          <button id="btn-logout" type="button" title="Esci alla schermata iniziale" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 text-zinc-400 flex items-center justify-center transition-all cursor-pointer">
-            <i class="fa-solid fa-right-from-bracket text-sm"></i>
-          </button>
+        <div id="userBox" class="user-pill hidden">
+          <img id="userAvatar" src="" alt="Avatar profilo" />
+          <span id="userName">Utente</span>
+          <button id="logoutBtn" class="btn-ghost">Esci</button>
         </div>
       </div>
     </header>
 
-    <!-- Loader -->
-    <div id="app-loader" class="hidden flex-1 flex flex-col items-center justify-center p-10">
-      <div class="w-12 h-12 rounded-full border-4 border-white/10 border-t-spotify animate-spin mb-4"></div>
-      <p class="text-sm font-semibold text-zinc-300">Calcolo il tuo Wrapped in tempo reale...</p>
-    </div>
+    <div id="errorBox" class="alert"></div>
 
-    <!-- ==================== 2A. ESPERIENZA WRAPPED STORIES ==================== -->
-    <main id="section-stories" class="flex-1 flex flex-col items-center justify-center p-3 sm:p-6">
-      <div class="relative w-full max-w-[430px] h-[78vh] min-h-[580px] max-h-[820px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/15 bg-black flex flex-col select-none">
-
-        <!-- Barre di avanzamento cliccabili -->
-        <div id="story-progress-container" class="absolute top-3 left-3 right-3 z-30 flex gap-1.5"></div>
-
-        <!-- Controlli superiori inside Story -->
-        <div class="absolute top-7 left-4 right-4 z-30 flex items-center justify-between">
-          <div class="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-            <span class="w-2 h-2 rounded-full bg-spotify animate-pulse"></span>
-            <span id="story-period-label" class="text-[11px] font-bold text-white/90">Ultime 4 settimane</span>
-          </div>
-          <button id="btn-story-playpause" type="button" class="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" title="Pausa / Play">
-            <i id="story-playpause-icon" class="fa-solid fa-pause text-xs"></i>
-          </button>
-        </div>
-
-        <!-- Zone cliccabili laterali -->
-        <div id="story-tap-prev" class="absolute inset-y-16 left-0 w-1/4 z-20 cursor-pointer" title="Slide precedente"></div>
-        <div id="story-tap-next" class="absolute inset-y-16 right-0 w-1/4 z-20 cursor-pointer" title="Slide successiva"></div>
-
-        <!-- Contenuto dinamico della Slide -->
-        <div id="story-stage" class="flex-1 relative overflow-y-auto overflow-x-hidden flex flex-col justify-center p-6 pt-16 pb-16 transition-all duration-500"></div>
-
-        <!-- Controlli in basso -->
-        <div class="absolute bottom-3 left-4 right-4 z-30 flex items-center justify-between">
-          <button id="btn-story-prev" type="button" class="px-3.5 py-2 rounded-xl bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/10 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
-            <i class="fa-solid fa-chevron-left"></i> Indietro
-          </button>
-          <span id="story-counter" class="text-[11px] font-bold text-white/70 bg-black/35 px-2.5 py-1 rounded-full">1 / 7</span>
-          <button id="btn-story-next" type="button" class="px-3.5 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-lg cursor-pointer">
-            Avanti <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <p class="mt-3 text-[11px] text-zinc-500 text-center">
-        Clicca sulle barre in alto, sui lati della card oppure usa <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">→</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">Spazio</kbd>.
+    <section id="landingSection" class="hero">
+      <h1>IL TUO WRAPPED.<br/>TUTTO L'ANNO. IN TEMPO REALE.</h1>
+      <p>
+        Collega il tuo account Spotify per esplorare i tuoi artisti, brani e generi preferiti
+        su diverse finestre temporali, filtrare per artista e generare la tua scheda riepilogativa.
       </p>
-    </main>
+      <button id="heroLoginBtn" class="btn-primary">Connetti il tuo account Spotify</button>
+    </section>
 
-    <!-- ==================== 2B. VISTA DASHBOARD COMPLETA ==================== -->
-    <main id="section-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 animate-slide-up">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span id="dash-period-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-spotify/15 text-spotify border border-spotify/30 text-xs font-bold mb-2">
-            <i class="fa-regular fa-calendar"></i> Ultime 4 settimane
-          </span>
-          <h2 class="font-display font-black text-2xl sm:text-4xl tracking-tight">La tua Classifica Completa</h2>
-          <p class="text-zinc-400 text-sm mt-1">Esplora i tuoi Top 10 artisti, i Top 10 brani e l'analisi dei tuoi generi musicali.</p>
-        </div>
-        <button id="btn-back-to-stories" type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-spotify to-emerald-400 text-black font-display font-extrabold text-sm hover:opacity-95 transition-all shadow-lg shadow-spotify/20 flex items-center justify-center gap-2 cursor-pointer shrink-0">
-          <i class="fa-solid fa-play"></i> Rivedi Stories
-        </button>
-      </div>
-
-      <div id="dash-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
-          <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5 mb-5">
-            <span class="w-8 h-8 rounded-xl bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></span>
-            Top 10 Artisti
-          </h3>
-          <div id="dash-top-artists" class="space-y-3"></div>
+    <main id="dashboardSection" class="hidden">
+      <div class="controls">
+        <div class="segmented" role="tablist" aria-label="Periodo temporale">
+          <button data-range="short_term" class="active">Ultime 4 settimane</button>
+          <button data-range="medium_term">Ultimi 6 mesi</button>
+          <button data-range="long_term">1 Anno / Storico</button>
         </div>
 
-        <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
-          <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5 mb-5">
-            <span class="w-8 h-8 rounded-xl bg-spotify/20 text-spotify flex items-center justify-center"><i class="fa-solid fa-music"></i></span>
-            Top 10 Brani
-          </h3>
-          <div id="dash-top-tracks" class="space-y-3"></div>
+        <div class="filter-bar">
+          <select id="artistFilter" aria-label="Filtra per artista">
+            <option value="">Tutti gli artisti</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Cerca artista o brano..." />
+          <button id="refreshBtn" class="btn-ghost">Aggiorna dati</button>
         </div>
       </div>
 
-      <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-          <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center"><i class="fa-solid fa-chart-simple"></i></span>
-            Distribuzione dei Generi
-          </h3>
-          <div id="dash-aura-pill" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 w-fit">
-            Aura: Energica & Elettronica
+      <div class="grid-kpi">
+        <div class="kpi-card" style="--accent: var(--green);">
+          <div class="kpi-label">Artista #1 del periodo</div>
+          <div id="kpiTopArtist" class="kpi-value">—</div>
+          <div id="kpiTopArtistSub" class="kpi-sub">In attesa dei dati</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--pink);">
+          <div class="kpi-label">Brano #1 del periodo</div>
+          <div id="kpiTopTrack" class="kpi-value">—</div>
+          <div id="kpiTopTrackSub" class="kpi-sub">In attesa dei dati</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--lime);">
+          <div class="kpi-label">Genere dominante</div>
+          <div id="kpiTopGenre" class="kpi-value">—</div>
+          <div id="kpiTopGenreSub" class="kpi-sub">Calcolato dai top artisti</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--violet);">
+          <div class="kpi-label">Durata top 20 brani</div>
+          <div id="kpiDuration" class="kpi-value">—</div>
+          <div id="kpiRecentCount" class="kpi-sub">Recenti caricati: —</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Top Artisti</h2>
+        <span id="artistsCountLabel"></span>
+      </div>
+      <div id="artistsGrid" class="artists-grid"></div>
+
+      <div class="section-title">
+        <h2>Generi Principali</h2>
+        <span>Basati sugli artisti del periodo selezionato</span>
+      </div>
+      <div id="genresWrap" class="genres-wrap"></div>
+
+      <div class="section-title">
+        <h2>Top Brani</h2>
+        <span id="tracksCountLabel"></span>
+      </div>
+      <div id="tracksList" class="tracks-list"></div>
+
+      <div class="section-title">
+        <h2>Ascoltati di Recente</h2>
+        <span>Ultimi brani riprodotti sull'account</span>
+      </div>
+      <div id="recentList" class="tracks-list"></div>
+
+      <section class="wrapped-poster">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center;">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--lime); font-weight:700;">
+              Scheda Riepilogativa
+            </div>
+            <h2 id="posterTitle" style="font-size:1.8rem; margin-top:4px;">Il Mio Wrapped</h2>
+          </div>
+          <button id="copySummaryBtn" class="btn-ghost">Copia riepilogo testo</button>
+        </div>
+
+        <div class="poster-grid">
+          <div class="poster-box">
+            <h3 style="margin-bottom:10px; color:var(--lime);">Top 5 Artisti</h3>
+            <ol id="posterArtists"></ol>
+          </div>
+          <div class="poster-box">
+            <h3 style="margin-bottom:10px; color:var(--pink);">Top 5 Brani</h3>
+            <ol id="posterTracks"></ol>
+          </div>
+          <div class="poster-box">
+            <h3 style="margin-bottom:10px; color:#7dd3fc;">Top 5 Generi</h3>
+            <ol id="posterGenres"></ol>
           </div>
         </div>
-        <div id="dash-genres-chart" class="space-y-3.5"></div>
-      </div>
+      </section>
     </main>
   </div>
 
-  <!-- ==================== MODALE CAMBIA / REINSERISCI CLIENT ID ==================== -->
-  <div id="modal-client-id" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md glass-dark rounded-3xl p-6 border border-white/15 shadow-2xl space-y-4 animate-pop-in">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-extrabold text-lg flex items-center gap-2">
-          <i class="fa-solid fa-key text-amber-400"></i>
-          Cambia o reinserisci Client ID
-        </h3>
-        <button id="btn-close-modal-client" type="button" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center cursor-pointer" title="Chiudi">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <p class="text-xs text-zinc-400 leading-relaxed">
-        Inserisci un nuovo Spotify Client ID e avvia subito un nuovo accesso OAuth con il tuo account Spotify.
-      </p>
-      <input
-        id="modal-client-id-input"
-        type="text"
-        autocomplete="off"
-        spellcheck="false"
-        placeholder="Incolla qui il Client ID Spotify..."
-        class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-spotify font-mono text-xs sm:text-sm"
-      />
-      <div class="flex gap-2.5 pt-1">
-        <button id="btn-cancel-modal-client" type="button" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">
-          Annulla
-        </button>
-        <button id="btn-confirm-modal-client" type="button" class="flex-1 py-3 rounded-xl bg-spotify hover:bg-spotifyLight text-black text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-brands fa-spotify text-base"></i> Salva e Accedi
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SCRIPT APPLICAZIONE ==================== -->
   <script>
-    /* =========================================================================
-       CONFIGURAZIONE & STATO (NESSUN AUTO-RESTORE DEL CLIENT ID ALL'AVVIO)
-       ========================================================================= */
+    // =========================================================================
+    // 1. CONFIGURAZIONE: INSERISCI QUI IL TUO CLIENT ID DI SPOTIFY
+    // =========================================================================
+    const SPOTIFY_CLIENT_ID = "INSERISCI_QUI_IL_TUO_CLIENT_ID";
+    // Deve corrispondere esattamente a uno dei Redirect URI nella Spotify Dashboard
+    // (es. https://tuodominio.it/index.html oppure http://127.0.0.1:5500/index.html)
     const REDIRECT_URI = window.location.origin + window.location.pathname;
-    const SCOPES = 'user-read-private user-read-email user-top-read';
-    const STORY_DURATION_MS = 6500;
-    const TOTAL_SLIDES = 7;
+    const SCOPES = [
+      "user-top-read",
+      "user-read-recently-played",
+      "user-read-private"
+    ].join(" ");
 
-    const PERIOD_LABELS = {
-      short_term: 'Ultime 4 settimane',
-      medium_term: 'Ultimi 6 mesi',
-      long_term: 'Di sempre'
+    // Stato applicativo
+    let currentRange = "short_term";
+    let allArtists = [];
+    let allTracks = [];
+    let recentTracks = [];
+    let currentProfile = null;
+
+    const RANGE_LABELS = {
+      short_term: "Ultime 4 settimane (~1 mese)",
+      medium_term: "Ultimi 6 mesi",
+      long_term: "Ultimo anno / Storico"
     };
 
-    const state = {
-      mode: 'demo', // 'demo' | 'spotify'
-      timeRange: 'short_term',
-      accessToken: null,
-      sessionClientId: '', // Popolato solo dall'input utente o durante il callback OAuth
-      user: null,
-      dataCache: {},
-      currentView: 'stories',
-      currentSlide: 0,
-      isPlaying: true,
-      progress: 0,
-      storyTimer: null,
-      playingTrackId: null,
-    };
+    // Elementi DOM
+    const el = (id) => document.getElementById(id);
 
-    /* =========================================================================
-       DATI DEMO REALISTICI
-       ========================================================================= */
-    const DEMO_USER = {
-      display_name: 'Marco',
-      images: [{ url: 'https://placehold.co/240x240/1DB954/000000?text=M' }]
-    };
-
-    const mkImg = (bg, fg, txt) => `https://placehold.co/400x400/${bg}/${fg}?text=${encodeURIComponent(txt)}`;
-
-    const DEMO_DATA = {
-      short_term: {
-        artists: [
-          { id: 'a1', name: 'Fred again..', genres: ['uk garage', 'electronic', 'house'], popularity: 89, images: [{ url: mkImg('1DB954', '000000', 'Fred+again..') }] },
-          { id: 'a2', name: 'Lazza', genres: ['italian hip hop', 'trap', 'rap'], popularity: 86, images: [{ url: mkImg('7c3aed', 'ffffff', 'Lazza') }] },
-          { id: 'a3', name: 'Charli xcx', genres: ['hyperpop', 'electropop', 'dance pop'], popularity: 91, images: [{ url: mkImg('84cc16', '000000', 'Charli+xcx') }] },
-          { id: 'a4', name: 'The Weeknd', genres: ['synthpop', 'r&b', 'pop'], popularity: 96, images: [{ url: mkImg('dc2626', 'ffffff', 'The+Weeknd') }] },
-          { id: 'a5', name: 'Peggy Gou', genres: ['house', 'electronic', 'disco'], popularity: 82, images: [{ url: mkImg('ec4899', 'ffffff', 'Peggy+Gou') }] },
-          { id: 'a6', name: 'Sfera Ebbasta', genres: ['italian hip hop', 'trap'], popularity: 88, images: [{ url: mkImg('f97316', '000000', 'Sfera') }] },
-          { id: 'a7', name: 'Sabrina Carpenter', genres: ['pop', 'dance pop'], popularity: 95, images: [{ url: mkImg('06b6d4', '000000', 'Sabrina') }] },
-          { id: 'a8', name: 'Disclosure', genres: ['house', 'uk garage', 'electronic'], popularity: 81, images: [{ url: mkImg('3b82f6', 'ffffff', 'Disclosure') }] },
-          { id: 'a9', name: 'Tame Impala', genres: ['psychedelic pop', 'indie rock'], popularity: 85, images: [{ url: mkImg('a855f7', 'ffffff', 'Tame+Impala') }] },
-          { id: 'a10', name: 'Calcutta', genres: ['italian indie', 'indie pop'], popularity: 77, images: [{ url: mkImg('14b8a6', '000000', 'Calcutta') }] },
-        ],
-        tracks: [
-          { id: 't1', name: 'Delilah (pull me out of this)', artists: [{ name: 'Fred again..' }], album: { name: 'Actual Life 3', images: [{ url: mkImg('1DB954', '000000', 'Delilah') }] }, duration_ms: 250000, preview_url: null },
-          { id: 't2', name: '360', artists: [{ name: 'Charli xcx' }], album: { name: 'BRAT', images: [{ url: mkImg('84cc16', '000000', '360') }] }, duration_ms: 133000, preview_url: null },
-          { id: 't3', name: '100 MESSAGGI', artists: [{ name: 'Lazza' }], album: { name: 'LOCURA', images: [{ url: mkImg('7c3aed', 'ffffff', '100+MSG') }] }, duration_ms: 224000, preview_url: null },
-          { id: 't4', name: '(It Goes Like) Nanana', artists: [{ name: 'Peggy Gou' }], album: { name: 'I Hear You', images: [{ url: mkImg('ec4899', 'ffffff', 'Nanana') }] }, duration_ms: 231000, preview_url: null },
-          { id: 't5', name: 'Timeless', artists: [{ name: 'The Weeknd, Playboi Carti' }], album: { name: 'Hurry Up Tomorrow', images: [{ url: mkImg('dc2626', 'ffffff', 'Timeless') }] }, duration_ms: 256000, preview_url: null },
-          { id: 't6', name: 'Espresso', artists: [{ name: 'Sabrina Carpenter' }], album: { name: "Short n' Sweet", images: [{ url: mkImg('06b6d4', '000000', 'Espresso') }] }, duration_ms: 175000, preview_url: null },
-          { id: 't7', name: 'Latch', artists: [{ name: 'Disclosure, Sam Smith' }], album: { name: 'Settle', images: [{ url: mkImg('3b82f6', 'ffffff', 'Latch') }] }, duration_ms: 255000, preview_url: null },
-          { id: 't8', name: 'The Less I Know The Better', artists: [{ name: 'Tame Impala' }], album: { name: 'Currents', images: [{ url: mkImg('a855f7', 'ffffff', 'Currents') }] }, duration_ms: 216000, preview_url: null },
-          { id: 't9', name: 'Goleador', artists: [{ name: 'Sfera Ebbasta' }], album: { name: 'X2VR', images: [{ url: mkImg('f97316', '000000', 'Goleador') }] }, duration_ms: 192000, preview_url: null },
-          { id: 't10', name: 'Paracetamolo', artists: [{ name: 'Calcutta' }], album: { name: 'Evergreen', images: [{ url: mkImg('14b8a6', '000000', 'Evergreen') }] }, duration_ms: 186000, preview_url: null },
-        ]
-      },
-      medium_term: {
-        artists: [
-          { id: 'm1', name: 'Tame Impala', genres: ['psychedelic pop', 'indie rock', 'neo-psychedelic'], popularity: 85, images: [{ url: mkImg('a855f7', 'ffffff', 'Tame+Impala') }] },
-          { id: 'm2', name: 'The Weeknd', genres: ['synthpop', 'r&b', 'pop'], popularity: 96, images: [{ url: mkImg('dc2626', 'ffffff', 'The+Weeknd') }] },
-          { id: 'm3', name: 'Calcutta', genres: ['italian indie', 'indie pop'], popularity: 77, images: [{ url: mkImg('14b8a6', '000000', 'Calcutta') }] },
-          { id: 'm4', name: 'Arctic Monkeys', genres: ['indie rock', 'alternative rock'], popularity: 88, images: [{ url: mkImg('52525b', 'ffffff', 'Arctic+Monkeys') }] },
-          { id: 'm5', name: 'Billie Eilish', genres: ['alt pop', 'indie pop', 'pop'], popularity: 94, images: [{ url: mkImg('1d4ed8', 'ffffff', 'Billie+Eilish') }] },
-          { id: 'm6', name: 'Fred again..', genres: ['uk garage', 'electronic'], popularity: 89, images: [{ url: mkImg('1DB954', '000000', 'Fred+again..') }] },
-          { id: 'm7', name: 'Pinguini Tattici Nucleari', genres: ['italian pop', 'indie pop'], popularity: 84, images: [{ url: mkImg('f59e0b', '000000', 'PTN') }] },
-          { id: 'm8', name: 'Frank Ocean', genres: ['r&b', 'neo soul', 'indie'], popularity: 87, images: [{ url: mkImg('f97316', '000000', 'Frank+Ocean') }] },
-          { id: 'm9', name: 'Cigarettes After Sex', genres: ['dream pop', 'indie'], popularity: 83, images: [{ url: mkImg('27272a', 'ffffff', 'CAS') }] },
-          { id: 'm10', name: 'Gorillaz', genres: ['alternative hip hop', 'electronic'], popularity: 84, images: [{ url: mkImg('ec4899', 'ffffff', 'Gorillaz') }] },
-        ],
-        tracks: [
-          { id: 'mt1', name: 'Let It Happen', artists: [{ name: 'Tame Impala' }], album: { name: 'Currents', images: [{ url: mkImg('a855f7', 'ffffff', 'Let+It+Happen') }] }, duration_ms: 467000, preview_url: null },
-          { id: 'mt2', name: 'BIRDS OF A FEATHER', artists: [{ name: 'Billie Eilish' }], album: { name: 'HIT ME HARD AND SOFT', images: [{ url: mkImg('1d4ed8', 'ffffff', 'BIRDS') }] }, duration_ms: 210000, preview_url: null },
-          { id: 'mt3', name: 'Blinding Lights', artists: [{ name: 'The Weeknd' }], album: { name: 'After Hours', images: [{ url: mkImg('dc2626', 'ffffff', 'Blinding+Lights') }] }, duration_ms: 200000, preview_url: null },
-          { id: 'mt4', name: '505', artists: [{ name: 'Arctic Monkeys' }], album: { name: 'Favourite Worst Nightmare', images: [{ url: mkImg('52525b', 'ffffff', '505') }] }, duration_ms: 253000, preview_url: null },
-          { id: 'mt5', name: 'Cosa mi manchi a fare', artists: [{ name: 'Calcutta' }], album: { name: 'Mainstream', images: [{ url: mkImg('14b8a6', '000000', 'Mainstream') }] }, duration_ms: 190000, preview_url: null },
-          { id: 'mt6', name: 'Pink + White', artists: [{ name: 'Frank Ocean' }], album: { name: 'Blonde', images: [{ url: mkImg('f97316', '000000', 'Blonde') }] }, duration_ms: 184000, preview_url: null },
-          { id: 'mt7', name: 'Apocalypse', artists: [{ name: 'Cigarettes After Sex' }], album: { name: 'Cigarettes After Sex', images: [{ url: mkImg('27272a', 'ffffff', 'Apocalypse') }] }, duration_ms: 290000, preview_url: null },
-          { id: 'mt8', name: 'Feel Good Inc.', artists: [{ name: 'Gorillaz' }], album: { name: 'Demon Days', images: [{ url: mkImg('ec4899', 'ffffff', 'Feel+Good') }] }, duration_ms: 222000, preview_url: null },
-          { id: 'mt9', name: 'Ricordi', artists: [{ name: 'Pinguini Tattici Nucleari' }], album: { name: 'Fake News', images: [{ url: mkImg('f59e0b', '000000', 'Ricordi') }] }, duration_ms: 205000, preview_url: null },
-          { id: 'mt10', name: 'Marea (we’ve lost dancing)', artists: [{ name: 'Fred again..' }], album: { name: 'Actual Life', images: [{ url: mkImg('1DB954', '000000', 'Marea') }] }, duration_ms: 285000, preview_url: null },
-        ]
-      },
-      long_term: {
-        artists: [
-          { id: 'l1', name: 'Daft Punk', genres: ['electronic', 'french house', 'disco'], popularity: 87, images: [{ url: mkImg('eab308', '000000', 'Daft+Punk') }] },
-          { id: 'l2', name: 'Queen', genres: ['classic rock', 'rock'], popularity: 89, images: [{ url: mkImg('be123c', 'ffffff', 'Queen') }] },
-          { id: 'l3', name: 'Arctic Monkeys', genres: ['indie rock', 'alternative rock'], popularity: 88, images: [{ url: mkImg('52525b', 'ffffff', 'Arctic+Monkeys') }] },
-          { id: 'l4', name: 'The Weeknd', genres: ['synthpop', 'r&b', 'pop'], popularity: 96, images: [{ url: mkImg('dc2626', 'ffffff', 'The+Weeknd') }] },
-          { id: 'l5', name: 'Kendrick Lamar', genres: ['hip hop', 'rap'], popularity: 94, images: [{ url: mkImg('166534', 'ffffff', 'Kendrick') }] },
-          { id: 'l6', name: 'Tame Impala', genres: ['psychedelic pop', 'indie rock'], popularity: 85, images: [{ url: mkImg('a855f7', 'ffffff', 'Tame+Impala') }] },
-          { id: 'l7', name: 'Cesare Cremonini', genres: ['italian pop', 'pop rock'], popularity: 79, images: [{ url: mkImg('0284c7', 'ffffff', 'Cremonini') }] },
-          { id: 'l8', name: 'Pink Floyd', genres: ['progressive rock', 'classic rock'], popularity: 84, images: [{ url: mkImg('18181b', 'ffffff', 'Pink+Floyd') }] },
-          { id: 'l9', name: 'Marracash', genres: ['italian hip hop', 'rap'], popularity: 83, images: [{ url: mkImg('7e22ce', 'ffffff', 'Marracash') }] },
-          { id: 'l10', name: 'Coldplay', genres: ['pop rock', 'alternative rock'], popularity: 91, images: [{ url: mkImg('2563eb', 'ffffff', 'Coldplay') }] },
-        ],
-        tracks: [
-          { id: 'lt1', name: 'Instant Crush', artists: [{ name: 'Daft Punk, Julian Casablancas' }], album: { name: 'Random Access Memories', images: [{ url: mkImg('eab308', '000000', 'Instant+Crush') }] }, duration_ms: 337000, preview_url: null },
-          { id: 'lt2', name: 'Bohemian Rhapsody', artists: [{ name: 'Queen' }], album: { name: 'A Night at the Opera', images: [{ url: mkImg('be123c', 'ffffff', 'Bohemian') }] }, duration_ms: 354000, preview_url: null },
-          { id: 'lt3', name: 'Do I Wanna Know?', artists: [{ name: 'Arctic Monkeys' }], album: { name: 'AM', images: [{ url: mkImg('52525b', 'ffffff', 'AM') }] }, duration_ms: 272000, preview_url: null },
-          { id: 'lt4', name: 'Starboy', artists: [{ name: 'The Weeknd, Daft Punk' }], album: { name: 'Starboy', images: [{ url: mkImg('dc2626', 'ffffff', 'Starboy') }] }, duration_ms: 230000, preview_url: null },
-          { id: 'lt5', name: 'HUMBLE.', artists: [{ name: 'Kendrick Lamar' }], album: { name: 'DAMN.', images: [{ url: mkImg('166534', 'ffffff', 'HUMBLE.') }] }, duration_ms: 177000, preview_url: null },
-          { id: 'lt6', name: 'Marmellata #25', artists: [{ name: 'Cesare Cremonini' }], album: { name: 'Maggese', images: [{ url: mkImg('0284c7', 'ffffff', 'Marmellata') }] }, duration_ms: 245000, preview_url: null },
-          { id: 'lt7', name: 'Wish You Were Here', artists: [{ name: 'Pink Floyd' }], album: { name: 'Wish You Were Here', images: [{ url: mkImg('18181b', 'ffffff', 'Pink+Floyd') }] }, duration_ms: 334000, preview_url: null },
-          { id: 'lt8', name: 'CRUDELIA - I nervi', artists: [{ name: 'Marracash' }], album: { name: 'PERSONA', images: [{ url: mkImg('7e22ce', 'ffffff', 'CRUDELIA') }] }, duration_ms: 238000, preview_url: null },
-          { id: 'lt9', name: 'The Less I Know The Better', artists: [{ name: 'Tame Impala' }], album: { name: 'Currents', images: [{ url: mkImg('a855f7', 'ffffff', 'Currents') }] }, duration_ms: 216000, preview_url: null },
-          { id: 'lt10', name: 'Viva La Vida', artists: [{ name: 'Coldplay' }], album: { name: 'Viva La Vida', images: [{ url: mkImg('2563eb', 'ffffff', 'Coldplay') }] }, duration_ms: 242000, preview_url: null },
-        ]
-      }
-    };
-
-    /* =========================================================================
-       UTILITY FUNCTIONS
-       ========================================================================= */
-    function showToast(msg, iconClass = 'fa-solid fa-circle-info text-spotify') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').className = iconClass;
-      toast.classList.remove('hidden');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.classList.add('hidden'), 3600);
+    function showError(msg) {
+      const box = el("errorBox");
+      box.textContent = msg;
+      box.style.display = "block";
     }
 
-    function formatDuration(ms) {
-      const totalSec = Math.floor((ms || 0) / 1000);
-      const min = Math.floor(totalSec / 60);
-      const sec = totalSec % 60;
-      return `${min}:${sec.toString().padStart(2, '0')}`;
+    function clearError() {
+      const box = el("errorBox");
+      box.style.display = "none";
+      box.textContent = "";
     }
 
-    function capitalize(str) {
-      if (!str) return '';
-      return str.charAt(0).toUpperCase() + str.slice(1);
-    }
-
-    function getImg(obj, fallbackText = '♪') {
-      if (obj && obj.images && obj.images.length > 0 && obj.images[0].url) {
-        return obj.images[0].url;
-      }
-      return mkImg('27272a', '1DB954', fallbackText);
-    }
-
-    function checkEnvironmentSupport() {
-      const isFileProtocol = window.location.protocol === 'file:';
-      let isSandboxedIframe = false;
-      try {
-        isSandboxedIframe = window.self !== window.top;
-      } catch (e) {
-        isSandboxedIframe = true;
-      }
-      const hasCryptoSubtle = !!(window.crypto && window.crypto.subtle);
-
-      const box = document.getElementById('env-warning-box');
-      const title = document.getElementById('env-warning-title');
-      const desc = document.getElementById('env-warning-desc');
-
-      if (isFileProtocol || !hasCryptoSubtle) {
-        title.textContent = 'Accesso diretto da file (file://) non supportato da Spotify PKCE';
-        desc.textContent = 'Per accedere con Spotify devi aprire la pagina tramite un server locale (es. http://127.0.0.1:5500/index.html) o un indirizzo HTTPS pubblico, non con doppio click sul file.';
-        box.classList.remove('hidden');
-        return { okForOAuth: false, reason: 'file_or_no_crypto' };
-      }
-
-      if (isSandboxedIframe) {
-        title.textContent = 'Pagina aperta dentro un iframe';
-        desc.textContent = 'Se il login con Spotify viene bloccato dall\'iframe, apri questa pagina direttamente nella sua scheda browser principale.';
-        box.classList.remove('hidden');
-      }
-
-      return { okForOAuth: true, reason: null };
-    }
-
-    function computeGenresAndAura(artists) {
-      const counts = {};
-      artists.forEach((a, idx) => {
-        const weight = Math.max(1, 11 - idx);
-        (a.genres || []).forEach(g => {
-          const key = g.toLowerCase();
-          counts[key] = (counts[key] || 0) + weight;
-        });
-      });
-      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      const totalWeight = sorted.reduce((acc, [, v]) => acc + v, 0) || 1;
-      const genres = sorted.map(([name, val]) => ({
-        name: capitalize(name),
-        pct: Math.round((val / totalWeight) * 100)
-      }));
-
-      const topG = genres.map(g => g.name.toLowerCase()).join(' ');
-      let aura = { title: 'Eclettica & Moderna', desc: 'Ti muovi con naturalezza tra suoni diversi, sempre alla ricerca della traccia giusta.' };
-
-      if (topG.includes('electronic') || topG.includes('house') || topG.includes('garage') || topG.includes('hyperpop')) {
-        aura = { title: 'Energica & Elettronica', desc: 'Ritmi pulsanti, notti lunghe e drop perfetti. La tua musica è pura adrenalina.' };
-      } else if (topG.includes('indie') || topG.includes('dream') || topG.includes('psychedelic')) {
-        aura = { title: 'Notturna & Indie', desc: 'Atmosfere sognanti, testi profondi e chitarre riverberate per i tuoi viaggi mentali.' };
-      } else if (topG.includes('rock') || topG.includes('classic')) {
-        aura = { title: 'Iconica & Senza Tempo', desc: 'Ampi orizzonti sonori, riff leggendari e classici che non stancano mai.' };
-      } else if (topG.includes('rap') || topG.includes('hip hop') || topG.includes('trap')) {
-        aura = { title: 'Urbana & Potente', desc: 'Barre taglienti, bassi profondi e un flow costante in tutte le tue giornate.' };
-      }
-
-      return { genres, aura };
-    }
-
-    /* =========================================================================
-       SPOTIFY OAUTH 2.0 PKCE
-       ========================================================================= */
+    // =========================================================================
+    // 2. AUTENTICAZIONE OAUTH 2.0 CON PKCE
+    // =========================================================================
     function generateRandomString(length) {
-      const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      const values = crypto.getRandomValues(new Uint8Array(length));
-      return Array.from(values).reduce((acc, x) => acc + possible[x % possible.length], '');
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      const array = new Uint8Array(length);
+      crypto.getRandomValues(array);
+      return Array.from(array, (x) => chars[x % chars.length]).join("");
     }
 
     async function sha256(plain) {
       const encoder = new TextEncoder();
       const data = encoder.encode(plain);
-      return window.crypto.subtle.digest('SHA-256', data);
+      return crypto.subtle.digest("SHA-256", data);
     }
 
-    function base64encode(input) {
-      return btoa(String.fromCharCode(...new Uint8Array(input)))
-        .replace(/=/g, '')
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_');
+    function base64UrlEncode(buffer) {
+      return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
     }
 
-    async function startSpotifyLoginWithId(rawClientId) {
-      const env = checkEnvironmentSupport();
-      if (!env.okForOAuth) {
-        showToast('Apri la pagina su http://127.0.0.1 o HTTPS per usare il login Spotify.', 'fa-solid fa-triangle-exclamation text-amber-400');
+    async function startLogin() {
+      clearError();
+      if (!SPOTIFY_CLIENT_ID || SPOTIFY_CLIENT_ID.startsWith("INSERISCI_QUI")) {
+        showError("Imposta prima SPOTIFY_CLIENT_ID nel codice HTML usando il tuo Client ID della Spotify Developer Dashboard.");
         return;
       }
 
-      const clientId = (rawClientId || '').trim();
-      if (!clientId) {
-        showToast('Inserisci prima il tuo Spotify Client ID.', 'fa-solid fa-key text-amber-400');
-        document.getElementById('entry-client-id').focus();
-        return;
-      }
+      const codeVerifier = generateRandomString(64);
+      const hashed = await sha256(codeVerifier);
+      const codeChallenge = base64UrlEncode(hashed);
 
-      try {
-        const codeVerifier = generateRandomString(64);
-        const hashed = await sha256(codeVerifier);
-        const codeChallenge = base64encode(hashed);
+      localStorage.setItem("pkce_code_verifier", codeVerifier);
 
-        // Salviamo temporaneamente solo per completare il redirect di ritorno PKCE
-        sessionStorage.setItem('mywrapped_pkce_verifier', codeVerifier);
-        sessionStorage.setItem('mywrapped_pkce_client_id', clientId);
+      const authUrl = new URL("https://accounts.spotify.com/authorize");
+      authUrl.search = new URLSearchParams({
+        client_id: SPOTIFY_CLIENT_ID,
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        code_challenge_method: "S256",
+        code_challenge: codeChallenge,
+        scope: SCOPES
+      }).toString();
 
-        const authUrl = new URL('https://accounts.spotify.com/authorize');
-        authUrl.search = new URLSearchParams({
-          response_type: 'code',
-          client_id: clientId,
-          scope: SCOPES,
-          code_challenge_method: 'S256',
-          code_challenge: codeChallenge,
+      window.location.href = authUrl.toString();
+    }
+
+    async function exchangeCodeForToken(code) {
+      const codeVerifier = localStorage.getItem("pkce_code_verifier");
+      if (!codeVerifier) throw new Error("Code verifier mancante. Ripeti l'accesso.");
+
+      const response = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: SPOTIFY_CLIENT_ID,
+          grant_type: "authorization_code",
+          code,
           redirect_uri: REDIRECT_URI,
-        }).toString();
-
-        window.location.href = authUrl.toString();
-      } catch (err) {
-        console.error(err);
-        showToast('Impossibile avviare il login PKCE: ' + err.message, 'fa-solid fa-circle-xmark text-rose-400');
-      }
-    }
-
-    async function handleSpotifyCallback(code) {
-      const codeVerifier = sessionStorage.getItem('mywrapped_pkce_verifier');
-      const clientId = sessionStorage.getItem('mywrapped_pkce_client_id');
-
-      // Puliamo subito i dati PKCE temporanei dal sessionStorage
-      sessionStorage.removeItem('mywrapped_pkce_verifier');
-      sessionStorage.removeItem('mywrapped_pkce_client_id');
-
-      if (!codeVerifier || !clientId) {
-        showToast('Sessione OAuth non trovata. Inserisci il Client ID e riprova.', 'fa-solid fa-circle-xmark text-rose-400');
-        return false;
-      }
-
-      try {
-        const res = await fetch('https://accounts.spotify.com/api/token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            client_id: clientId,
-            grant_type: 'authorization_code',
-            code,
-            redirect_uri: REDIRECT_URI,
-            code_verifier: codeVerifier,
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.access_token) {
-          throw new Error(data.error_description || 'Token non ricevuto');
-        }
-
-        state.accessToken = data.access_token;
-        state.sessionClientId = clientId;
-        state.mode = 'spotify';
-        window.history.replaceState({}, document.title, window.location.pathname);
-        return true;
-      } catch (err) {
-        console.error(err);
-        window.history.replaceState({}, document.title, window.location.pathname);
-        showToast('Errore di accesso Spotify: ' + err.message, 'fa-solid fa-circle-xmark text-rose-400');
-        return false;
-      }
-    }
-
-    async function fetchSpotifyEndpoint(url) {
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${state.accessToken}` }
+          code_verifier: codeVerifier
+        })
       });
-      if (!res.ok) throw new Error(`API Spotify (${res.status})`);
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error_description || "Errore durante lo scambio del token.");
+      }
+
+      saveTokens(data);
+      // Pulisce il parametro ?code= dall'URL
+      window.history.replaceState({}, document.title, REDIRECT_URI);
+    }
+
+    function saveTokens(tokenData) {
+      const expiresAt = Date.now() + (tokenData.expires_in || 3600) * 1000;
+      localStorage.setItem("sp_access_token", tokenData.access_token);
+      localStorage.setItem("sp_expires_at", String(expiresAt));
+      if (tokenData.refresh_token) {
+        localStorage.setItem("sp_refresh_token", tokenData.refresh_token);
+      }
+    }
+
+    async function refreshAccessToken() {
+      const refreshToken = localStorage.getItem("sp_refresh_token");
+      if (!refreshToken) return null;
+
+      const response = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: SPOTIFY_CLIENT_ID,
+          grant_type: "refresh_token",
+          refresh_token: refreshToken
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) return null;
+      saveTokens(data);
+      return data.access_token;
+    }
+
+    async function getValidToken() {
+      let token = localStorage.getItem("sp_access_token");
+      const expiresAt = Number(localStorage.getItem("sp_expires_at") || 0);
+
+      if (token && Date.now() < expiresAt - 30000) {
+        return token;
+      }
+      if (localStorage.getItem("sp_refresh_token")) {
+        token = await refreshAccessToken();
+        if (token) return token;
+      }
+      return null;
+    }
+
+    function logout() {
+      localStorage.removeItem("sp_access_token");
+      localStorage.removeItem("sp_refresh_token");
+      localStorage.removeItem("sp_expires_at");
+      localStorage.removeItem("pkce_code_verifier");
+      el("dashboardSection").classList.add("hidden");
+      el("landingSection").classList.remove("hidden");
+      el("userBox").classList.add("hidden");
+      el("loginBtn").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 3. CHIAMATE ALLA SPOTIFY WEB API
+    // =========================================================================
+    async function spotifyGet(endpoint) {
+      const token = await getValidToken();
+      if (!token) throw new Error("Sessione scaduta. Effettua di nuovo l'accesso con Spotify.");
+
+      const res = await fetch(`https://api.spotify.com/v1${endpoint}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error?.message || `Errore API Spotify (${res.status})`);
+      }
       return res.json();
     }
 
-    async function loadPeriodData(range) {
-      if (state.dataCache[range]) return state.dataCache[range];
+    async function loadAllData() {
+      clearError();
+      try {
+        if (!currentProfile) {
+          currentProfile = await spotifyGet("/me");
+          el("userName").textContent = currentProfile.display_name || currentProfile.id || "Utente Spotify";
+          if (currentProfile.images?.[0]?.url) {
+            el("userAvatar").src = currentProfile.images[0].url;
+          }
+          el("userBox").classList.remove("hidden");
+          el("loginBtn").classList.add("hidden");
+        }
 
-      if (state.mode === 'demo') {
-        const raw = DEMO_DATA[range];
-        const { genres, aura } = computeGenresAndAura(raw.artists);
-        state.dataCache[range] = { ...raw, genres, aura };
-        return state.dataCache[range];
+        el("landingSection").classList.add("hidden");
+        el("dashboardSection").classList.remove("hidden");
+
+        const [artistsRes, tracksRes, recentRes] = await Promise.all([
+          spotifyGet(`/me/top/artists?time_range=${currentRange}&limit=30`),
+          spotifyGet(`/me/top/tracks?time_range=${currentRange}&limit=30`),
+          spotifyGet(`/me/player/recently-played?limit=20`)
+        ]);
+
+        allArtists = artistsRes.items || [];
+        allTracks = tracksRes.items || [];
+        recentTracks = (recentRes.items || []).map((item) => item.track).filter(Boolean);
+
+        populateArtistFilter(allArtists);
+        renderDashboard();
+      } catch (err) {
+        showError(err.message);
       }
-
-      const [artistsRes, tracksRes] = await Promise.all([
-        fetchSpotifyEndpoint(`https://api.spotify.com/v1/me/top/artists?time_range=${range}&limit=10`),
-        fetchSpotifyEndpoint(`https://api.spotify.com/v1/me/top/tracks?time_range=${range}&limit=10`)
-      ]);
-      const artists = artistsRes.items || [];
-      const tracks = tracksRes.items || [];
-      const { genres, aura } = computeGenresAndAura(artists);
-      state.dataCache[range] = { artists, tracks, genres, aura };
-      return state.dataCache[range];
     }
 
-    /* =========================================================================
-       ANTEPRIMA AUDIO BRANI
-       ========================================================================= */
-    const audioEl = document.getElementById('preview-audio');
-    audioEl.addEventListener('ended', () => {
-      state.playingTrackId = null;
-      updateAudioButtons();
+    // =========================================================================
+    // 4. ELABORAZIONE E RENDERING IN STILE WRAPPED
+    // =========================================================================
+    function populateArtistFilter(artists) {
+      const select = el("artistFilter");
+      const currentVal = select.value;
+      select.innerHTML = `<option value="">Tutti gli artisti</option>`;
+      artists.forEach((a, idx) => {
+        const opt = document.createElement("option");
+        opt.value = a.id;
+        opt.textContent = `#${idx + 1} ${a.name}`;
+        select.appendChild(opt);
+      });
+      if ([...select.options].some((o) => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function computeTopGenres(artists) {
+      const counts = new Map();
+      artists.forEach((artist, idx) => {
+        // Peso maggiore per i primi artisti in classifica
+        const weight = Math.max(1, artists.length - idx);
+        (artist.genres || []).forEach((g) => {
+          counts.set(g, (counts.get(g) || 0) + weight);
+        });
+      });
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([genre, score]) => ({ genre, score }));
+    }
+
+    function formatDuration(msTotal) {
+      const totalMinutes = Math.round(msTotal / 60000);
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      return hours > 0 ? `${hours}h ${mins}m` : `${mins} min`;
+    }
+
+    function renderDashboard() {
+      const selectedArtistId = el("artistFilter").value;
+      const query = el("searchInput").value.trim().toLowerCase();
+
+      const filteredArtists = allArtists.filter((a) => {
+        const matchArtist = !selectedArtistId || a.id === selectedArtistId;
+        const matchQuery = !query ||
+          a.name.toLowerCase().includes(query) ||
+          (a.genres || []).some((g) => g.toLowerCase().includes(query));
+        return matchArtist && matchQuery;
+      });
+
+      const filteredTracks = allTracks.filter((t) => {
+        const matchArtist = !selectedArtistId || (t.artists || []).some((ar) => ar.id === selectedArtistId);
+        const matchQuery = !query ||
+          t.name.toLowerCase().includes(query) ||
+          (t.artists || []).some((ar) => ar.name.toLowerCase().includes(query));
+        return matchArtist && matchQuery;
+      });
+
+      const topGenres = computeTopGenres(filteredArtists.length ? filteredArtists : allArtists);
+      const topArtist = filteredArtists[0] || allArtists[0];
+      const topTrack = filteredTracks[0] || allTracks[0];
+      const topGenre = topGenres[0];
+
+      const totalMs = (filteredTracks.length ? filteredTracks : allTracks)
+        .slice(0, 20)
+        .reduce((acc, t) => acc + (t.duration_ms || 0), 0);
+
+      // KPI
+      el("kpiTopArtist").textContent = topArtist ? topArtist.name : "Nessun dato";
+      el("kpiTopArtistSub").textContent = topArtist
+        ? `Generi: ${(topArtist.genres || []).slice(0, 2).join(", ") || "N/D"}`
+        : RANGE_LABELS[currentRange];
+
+      el("kpiTopTrack").textContent = topTrack ? topTrack.name : "Nessun dato";
+      el("kpiTopTrackSub").textContent = topTrack
+        ? (topTrack.artists || []).map((a) => a.name).join(", ")
+        : RANGE_LABELS[currentRange];
+
+      el("kpiTopGenre").textContent = topGenre ? topGenre.genre : "Nessun genere";
+      el("kpiTopGenreSub").textContent = topGenre
+        ? `${topGenres.length} generi rilevati`
+        : "Nessun dato";
+
+      el("kpiDuration").textContent = formatDuration(totalMs);
+      el("kpiRecentCount").textContent = `Recenti caricati: ${recentTracks.length} brani`;
+
+      // Artisti
+      el("artistsCountLabel").textContent = `${filteredArtists.length} risultati · ${RANGE_LABELS[currentRange]}`;
+      el("artistsGrid").innerHTML = filteredArtists.map((artist) => {
+        const realRank = allArtists.findIndex((x) => x.id === artist.id) + 1;
+        const img = artist.images?.[0]?.url || "";
+        const genresText = (artist.genres || []).slice(0, 2).join(" · ") || "Artista Spotify";
+        return `
+          <article class="artist-card">
+            <span class="rank-tag">#${realRank}</span>
+            <img src="${img}" alt="${escapeHtml(artist.name)}" />
+            <div style="font-weight:800; font-size:1rem;">${escapeHtml(artist.name)}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(genresText)}</div>
+          </article>
+        `;
+      }).join("") || `<p style="color:var(--muted);">Nessun artista corrisponde al filtro.</p>`;
+
+      // Generi
+      el("genresWrap").innerHTML = topGenres.slice(0, 12).map((g, i) => `
+        <div class="genre-chip">
+          <span>#${i + 1}</span>
+          <strong>${escapeHtml(g.genre)}</strong>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">Nessun genere disponibile.</p>`;
+
+      // Top Brani
+      el("tracksCountLabel").textContent = `${filteredTracks.length} brani`;
+      el("tracksList").innerHTML = renderTrackRows(filteredTracks, allTracks);
+
+      // Recenti
+      el("recentList").innerHTML = renderTrackRows(recentTracks, recentTracks, true);
+
+      // Scheda riepilogativa
+      const who = currentProfile?.display_name ? `${currentProfile.display_name} · ` : "";
+      el("posterTitle").textContent = `${who}${RANGE_LABELS[currentRange]}`;
+      el("posterArtists").innerHTML = allArtists.slice(0, 5)
+        .map((a) => `<li>${escapeHtml(a.name)}</li>`).join("") || "<li>—</li>";
+      el("posterTracks").innerHTML = allTracks.slice(0, 5)
+        .map((t) => `<li>${escapeHtml(t.name)} <span style="color:var(--muted);">(${escapeHtml(t.artists?.[0]?.name || "")})</span></li>`).join("") || "<li>—</li>";
+      el("posterGenres").innerHTML = topGenres.slice(0, 5)
+        .map((g) => `<li>${escapeHtml(g.genre)}</li>`).join("") || "<li>—</li>";
+    }
+
+    function renderTrackRows(list, referenceList, isRecent = false) {
+      if (!list.length) {
+        return `<p style="color:var(--muted);">Nessun brano da mostrare.</p>`;
+      }
+      return list.map((track) => {
+        const rank = isRecent ? "•" : `#${referenceList.findIndex((x) => x.id === track.id) + 1}`;
+        const img = track.album?.images?.[1]?.url || track.album?.images?.[0]?.url || "";
+        const artists = (track.artists || []).map((a) => a.name).join(", ");
+        const dur = track.duration_ms ? formatDuration(track.duration_ms) : "";
+        return `
+          <div class="track-row">
+            <div style="font-weight:800; color:var(--lime);">${rank}</div>
+            <img src="${img}" alt="${escapeHtml(track.name)}" />
+            <div>
+              <div class="track-title">${escapeHtml(track.name)}</div>
+              <div class="track-artist">${escapeHtml(artists)}</div>
+            </div>
+            <div class="track-meta">${dur}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 5. EVENTI E INIZIALIZZAZIONE
+    // =========================================================================
+    el("loginBtn").addEventListener("click", startLogin);
+    el("heroLoginBtn").addEventListener("click", startLogin);
+    el("logoutBtn").addEventListener("click", logout);
+    el("refreshBtn").addEventListener("click", loadAllData);
+    el("artistFilter").addEventListener("change", renderDashboard);
+    el("searchInput").addEventListener("input", renderDashboard);
+
+    document.querySelectorAll(".segmented button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".segmented button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRange = btn.dataset.range;
+        loadAllData();
+      });
     });
 
-    function togglePreviewAudio(url, trackId) {
-      if (!url) {
-        showToast('Anteprima audio non disponibile per questo brano.', 'fa-solid fa-volume-xmark text-zinc-400');
+    el("copySummaryBtn").addEventListener("click", async () => {
+      const top5A = allArtists.slice(0, 5).map((a, i) => `${i + 1}. ${a.name}`).join("\n");
+      const top5T = allTracks.slice(0, 5).map((t, i) => `${i + 1}. ${t.name} - ${t.artists?.[0]?.name || ""}`).join("\n");
+      const text = `Il mio Live Wrapped (${RANGE_LABELS[currentRange]})\n\nTop Artisti:\n${top5A}\n\nTop Brani:\n${top5T}`;
+      await navigator.clipboard?.writeText(text);
+      el("copySummaryBtn").textContent = "Copiato!";
+      setTimeout(() => { el("copySummaryBtn").textContent = "Copia riepilogo testo"; }, 1800);
+    });
+
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+
+      if (error) {
+        showError(`Accesso Spotify annullato o negato: ${error}`);
         return;
       }
-      if (state.playingTrackId === trackId) {
-        audioEl.pause();
-        state.playingTrackId = null;
-      } else {
-        audioEl.src = url;
-        audioEl.play().catch(() => showToast('Impossibile riprodurre l\'anteprima.', 'fa-solid fa-circle-exclamation text-amber-400'));
-        state.playingTrackId = trackId;
-      }
-      updateAudioButtons();
-    }
-
-    function updateAudioButtons() {
-      document.querySelectorAll('[data-preview-id]').forEach(btn => {
-        const id = btn.getAttribute('data-preview-id');
-        const icon = btn.querySelector('i');
-        if (id === state.playingTrackId) {
-          icon.className = 'fa-solid fa-pause text-xs';
-          btn.classList.add('bg-spotify', 'text-black');
-        } else {
-          icon.className = 'fa-solid fa-play text-xs';
-          btn.classList.remove('bg-spotify', 'text-black');
-        }
-      });
-    }
-
-    /* =========================================================================
-       GESTIONE STORIES (7 SLIDE INTERATTIVE)
-       ========================================================================= */
-    function initProgressBars() {
-      const container = document.getElementById('story-progress-container');
-      container.innerHTML = Array.from({ length: TOTAL_SLIDES }).map((_, i) => `
-        <button type="button" onclick="goToSlide(${i})" class="flex-1 h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer hover:h-2 transition-all" title="Vai alla slide ${i + 1}">
-          <div id="prog-${i}" class="progress-bar-fill"></div>
-        </button>
-      `).join('');
-    }
-
-    function updateProgressBars() {
-      for (let i = 0; i < TOTAL_SLIDES; i++) {
-        const bar = document.getElementById(`prog-${i}`);
-        if (!bar) continue;
-        if (i < state.currentSlide) bar.style.width = '100%';
-        else if (i > state.currentSlide) bar.style.width = '0%';
-        else bar.style.width = `${state.progress}%`;
-      }
-    }
-
-    function startStoryTimer() {
-      clearInterval(state.storyTimer);
-      state.storyTimer = setInterval(() => {
-        if (!state.isPlaying || state.currentView !== 'stories') return;
-        state.progress += (100 / (STORY_DURATION_MS / 100));
-        if (state.progress >= 100) {
-          if (state.currentSlide < TOTAL_SLIDES - 1) {
-            goToSlide(state.currentSlide + 1);
-          } else {
-            state.progress = 100;
-            state.isPlaying = false;
-            updatePlayPauseUI();
-          }
-        }
-        updateProgressBars();
-      }, 100);
-    }
-
-    function updatePlayPauseUI() {
-      const icon = document.getElementById('story-playpause-icon');
-      icon.className = state.isPlaying ? 'fa-solid fa-pause text-xs' : 'fa-solid fa-play text-xs';
-    }
-
-    function goToSlide(index) {
-      state.currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
-      state.progress = 0;
-      renderCurrentSlide();
-      updateProgressBars();
-    }
-
-    function renderCurrentSlide() {
-      const stage = document.getElementById('story-stage');
-      const d = state.dataCache[state.timeRange];
-      if (!d || !d.artists.length) {
-        stage.innerHTML = `<div class="text-center text-zinc-300 text-sm">Nessun dato di ascolto disponibile per questo periodo.</div>`;
-        return;
-      }
-
-      const periodLabel = PERIOD_LABELS[state.timeRange];
-      document.getElementById('story-period-label').textContent = periodLabel;
-      document.getElementById('story-counter').textContent = `${state.currentSlide + 1} / ${TOTAL_SLIDES}`;
-      stage.className = `flex-1 relative overflow-y-auto overflow-x-hidden flex flex-col justify-center p-6 pt-16 pb-16 transition-all duration-500 bg-story-${state.currentSlide}`;
-
-      const topArtist = d.artists[0];
-      const topTrack = d.tracks[0] || { name: 'Brano Top', artists: [{ name: 'Artista' }], album: { images: [] }, duration_ms: 0 };
-      const userName = state.user?.display_name || 'Amico';
-      const userAvatar = getImg(state.user, userName[0]);
-
-      let html = '';
-
-      if (state.currentSlide === 0) {
-        html = `
-          <div class="text-center space-y-5 animate-pop-in">
-            <div class="relative mx-auto w-28 h-28">
-              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-spotify to-fuchsia-500 blur-md opacity-70 animate-pulse-slow"></div>
-              <img src="${userAvatar}" alt="${userName}" class="relative w-28 h-28 rounded-full object-cover border-4 border-white/80 shadow-2xl mx-auto" />
-            </div>
-            <div>
-              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-spotify mb-2">${periodLabel}</p>
-              <h2 class="font-display font-black text-3xl sm:text-4xl leading-tight">
-                Ciao ${userName},<br/>ecco il tuo<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-spotify via-emerald-300 to-pink-400">Wrapped Live!</span>
-              </h2>
-            </div>
-            <p class="text-sm text-white/80 max-w-xs mx-auto leading-relaxed">
-              Abbiamo analizzato i tuoi ascolti per mostrarti chi ha dominato le tue cuffie in questo periodo.
-            </p>
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-bold animate-float">
-              <i class="fa-solid fa-headphones text-spotify"></i> Pronto? Scorriamo!
-            </div>
-          </div>
-        `;
-      } else if (state.currentSlide === 1) {
-        const topGenre = topArtist.genres?.[0] ? capitalize(topArtist.genres[0]) : 'Artista Top';
-        html = `
-          <div class="text-center space-y-5 animate-slide-up">
-            <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-emerald-200">Il tuo Artista #1</p>
-            <div class="relative mx-auto w-48 h-48 sm:w-52 sm:h-52">
-              <div class="absolute inset-0 rounded-full bg-spotify/50 blur-2xl animate-pulse-slow"></div>
-              <img src="${getImg(topArtist, topArtist.name)}" alt="${topArtist.name}" class="relative w-full h-full rounded-full object-cover border-4 border-white shadow-2xl" />
-              <span class="absolute -bottom-2 -right-2 w-12 h-12 rounded-2xl bg-black text-spotify font-display font-black text-xl flex items-center justify-center border-2 border-spotify shadow-xl rotate-6">#1</span>
-            </div>
-            <div>
-              <h2 class="font-display font-black text-3xl sm:text-4xl tracking-tight">${topArtist.name}</h2>
-              <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/40 border border-white/15 text-xs font-bold text-emerald-300">
-                <i class="fa-solid fa-fire"></i> ${topGenre}
-              </div>
-            </div>
-            <p class="text-sm text-white/85 max-w-xs mx-auto">
-              Nessuno ti ha accompagnato quanto <strong>${topArtist.name}</strong> in questo periodo.
-            </p>
-          </div>
-        `;
-      } else if (state.currentSlide === 2) {
-        html = `
-          <div class="space-y-4 animate-slide-up">
-            <div class="text-center mb-3">
-              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-pink-200">La tua élite</p>
-              <h2 class="font-display font-black text-3xl">Top 5 Artisti</h2>
-            </div>
-            <div class="space-y-2.5">
-              ${d.artists.slice(0, 5).map((a, i) => `
-                <div class="flex items-center gap-3 p-2.5 rounded-2xl glass bg-black/25">
-                  <span class="w-7 text-center font-display font-black text-xl ${i === 0 ? 'text-spotify' : 'text-white/80'}">${i + 1}</span>
-                  <img src="${getImg(a, a.name)}" alt="${a.name}" class="w-12 h-12 rounded-full object-cover border border-white/30 shrink-0" />
-                  <div class="min-w-0 flex-1">
-                    <div class="font-bold text-sm truncate">${a.name}</div>
-                    <div class="text-[11px] text-white/70 truncate">${(a.genres || []).slice(0, 2).map(capitalize).join(' • ') || 'Musica Top'}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.currentSlide === 3) {
-        const artistsStr = (topTrack.artists || []).map(a => a.name).join(', ');
-        html = `
-          <div class="text-center space-y-5 animate-pop-in">
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/40 border border-white/20 text-xs font-extrabold uppercase tracking-wider text-amber-300">
-              <i class="fa-solid fa-crown"></i> Più ascoltata
-            </div>
-            <div class="relative mx-auto w-52 h-52">
-              <div class="absolute inset-0 rounded-3xl bg-orange-400/40 blur-2xl animate-pulse-slow"></div>
-              <img src="${getImg(topTrack.album, topTrack.name)}" alt="${topTrack.name}" class="relative w-full h-full rounded-3xl object-cover border-2 border-white/80 shadow-2xl" />
-            </div>
-            <div>
-              <h2 class="font-display font-black text-2xl sm:text-3xl leading-tight">${topTrack.name}</h2>
-              <p class="text-base font-semibold text-white/85 mt-1">${artistsStr}</p>
-              <p class="text-xs text-white/60 mt-1"><i class="fa-solid fa-compact-disc mr-1"></i>${topTrack.album?.name || ''}</p>
-            </div>
-            ${topTrack.preview_url ? `
-              <button data-preview-id="${topTrack.id}" onclick="togglePreviewAudio('${topTrack.preview_url}', '${topTrack.id}')" class="mx-auto px-5 py-2.5 rounded-full bg-white text-black font-extrabold text-xs flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer">
-                <i class="fa-solid fa-play text-xs"></i> Ascolta anteprima
-              </button>
-            ` : ''}
-          </div>
-        `;
-      } else if (state.currentSlide === 4) {
-        html = `
-          <div class="space-y-4 animate-slide-up">
-            <div class="text-center mb-3">
-              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-cyan-200">Sempre in loop</p>
-              <h2 class="font-display font-black text-3xl">Top 5 Brani</h2>
-            </div>
-            <div class="space-y-2.5">
-              ${d.tracks.slice(0, 5).map((t, i) => `
-                <div class="flex items-center gap-3 p-2.5 rounded-2xl glass bg-black/25">
-                  <span class="w-6 text-center font-display font-black text-lg ${i === 0 ? 'text-cyan-300' : 'text-white/80'}">${i + 1}</span>
-                  <img src="${getImg(t.album, t.name)}" alt="${t.name}" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/20" />
-                  <div class="min-w-0 flex-1">
-                    <div class="font-bold text-sm truncate">${t.name}</div>
-                    <div class="text-[11px] text-white/70 truncate">${(t.artists || []).map(a => a.name).join(', ')}</div>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-[10px] font-mono text-white/70">${formatDuration(t.duration_ms)}</span>
-                    ${t.preview_url ? `
-                      <button data-preview-id="${t.id}" onclick="togglePreviewAudio('${t.preview_url}', '${t.id}')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-spotify hover:text-black flex items-center justify-center transition-colors cursor-pointer">
-                        <i class="fa-solid fa-play text-xs"></i>
-                      </button>
-                    ` : ''}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.currentSlide === 5) {
-        const barColors = ['bg-spotify', 'bg-cyan-300', 'bg-yellow-300', 'bg-pink-300', 'bg-purple-300', 'bg-orange-300'];
-        html = `
-          <div class="space-y-5 animate-slide-up">
-            <div class="text-center">
-              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-white/80">La tua Aura Musicale</p>
-              <h2 class="font-display font-black text-2xl sm:text-3xl mt-1">${d.aura.title}</h2>
-              <p class="text-xs text-white/85 mt-2 max-w-xs mx-auto leading-relaxed">${d.aura.desc}</p>
-            </div>
-            <div class="space-y-3 bg-black/30 p-4 rounded-2xl border border-white/15">
-              ${d.genres.slice(0, 5).map((g, i) => `
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span>${g.name}</span>
-                    <span>${g.pct}%</span>
-                  </div>
-                  <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-                    <div class="h-full ${barColors[i % barColors.length]} rounded-full transition-all duration-700" style="width: ${Math.max(8, g.pct)}%"></div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.currentSlide === 6) {
-        html = `
-          <div class="space-y-4 animate-pop-in">
-            <div class="rounded-3xl p-4 bg-gradient-to-br from-black/80 via-zinc-900/90 to-black border border-white/20 shadow-2xl space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <div class="w-7 h-7 rounded-lg bg-spotify text-black flex items-center justify-center font-black text-xs"><i class="fa-solid fa-wave-square"></i></div>
-                  <span class="font-display font-black text-sm">MyWrapped Live</span>
-                </div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-spotify">${periodLabel}</span>
-              </div>
-
-              <div class="flex items-center gap-3 bg-white/5 p-2.5 rounded-2xl border border-white/10">
-                <img src="${getImg(topArtist, topArtist.name)}" alt="${topArtist.name}" class="w-16 h-16 rounded-xl object-cover border border-white/30" />
-                <div class="min-w-0">
-                  <div class="text-[10px] uppercase font-bold text-spotify tracking-wider">Artista #1</div>
-                  <div class="font-display font-black text-lg truncate">${topArtist.name}</div>
-                  <div class="text-[11px] text-zinc-400 truncate">Aura: ${d.aura.title}</div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 text-[11px]">
-                <div>
-                  <div class="font-extrabold text-zinc-400 uppercase tracking-wider mb-1.5">Top Artisti</div>
-                  <ol class="space-y-1">
-                    ${d.artists.slice(0, 5).map((a, i) => `<li class="truncate"><span class="text-spotify font-bold mr-1">${i + 1}</span>${a.name}</li>`).join('')}
-                  </ol>
-                </div>
-                <div>
-                  <div class="font-extrabold text-zinc-400 uppercase tracking-wider mb-1.5">Top Brani</div>
-                  <ol class="space-y-1">
-                    ${d.tracks.slice(0, 5).map((t, i) => `<li class="truncate"><span class="text-pink-400 font-bold mr-1">${i + 1}</span>${t.name}</li>`).join('')}
-                  </ol>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" onclick="switchView('dashboard')" class="w-full py-3.5 rounded-2xl bg-spotify hover:bg-spotifyLight text-black font-display font-extrabold text-sm transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-table-list"></i> Torna alla Dashboard
-            </button>
-          </div>
-        `;
-      }
-
-      stage.innerHTML = html;
-      updateAudioButtons();
-    }
-
-    /* =========================================================================
-       RENDER DASHBOARD COMPLETA
-       ========================================================================= */
-    function renderDashboard() {
-      const d = state.dataCache[state.timeRange];
-      if (!d) return;
-
-      document.getElementById('dash-period-badge').innerHTML = `<i class="fa-regular fa-calendar"></i> ${PERIOD_LABELS[state.timeRange]}`;
-      document.getElementById('dash-aura-pill').textContent = `Aura: ${d.aura.title}`;
-
-      const avgPop = Math.round(d.artists.reduce((acc, a) => acc + (a.popularity || 75), 0) / Math.max(1, d.artists.length));
-      const totalMin = Math.round(d.tracks.reduce((acc, t) => acc + (t.duration_ms || 0), 0) / 60000);
-
-      document.getElementById('dash-stats').innerHTML = `
-        <div class="glass-dark rounded-2xl p-4 border border-white/10">
-          <div class="text-xs text-zinc-400 font-semibold">Artista #1</div>
-          <div class="font-display font-black text-lg text-spotify truncate mt-1">${d.artists[0]?.name || '-'}</div>
-        </div>
-        <div class="glass-dark rounded-2xl p-4 border border-white/10">
-          <div class="text-xs text-zinc-400 font-semibold">Brano #1</div>
-          <div class="font-display font-black text-lg text-pink-400 truncate mt-1">${d.tracks[0]?.name || '-'}</div>
-        </div>
-        <div class="glass-dark rounded-2xl p-4 border border-white/10">
-          <div class="text-xs text-zinc-400 font-semibold">Indice Mainstream</div>
-          <div class="font-display font-black text-lg text-cyan-300 mt-1">${avgPop}/100</div>
-        </div>
-        <div class="glass-dark rounded-2xl p-4 border border-white/10">
-          <div class="text-xs text-zinc-400 font-semibold">Durata Top 10</div>
-          <div class="font-display font-black text-lg text-amber-300 mt-1">${totalMin} min</div>
-        </div>
-      `;
-
-      document.getElementById('dash-top-artists').innerHTML = d.artists.map((a, i) => `
-        <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] transition-all border border-white/5">
-          <span class="w-7 text-center font-display font-black text-lg ${i < 3 ? 'text-spotify' : 'text-zinc-500'}">${i + 1}</span>
-          <img src="${getImg(a, a.name)}" alt="${a.name}" class="w-12 h-12 rounded-full object-cover border border-white/15 shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-sm truncate">${a.name}</div>
-            <div class="text-xs text-zinc-400 truncate">${(a.genres || []).slice(0, 2).map(capitalize).join(' • ') || 'Pop / Varie'}</div>
-          </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 shrink-0">${a.popularity || 80}%</span>
-        </div>
-      `).join('');
-
-      document.getElementById('dash-top-tracks').innerHTML = d.tracks.map((t, i) => `
-        <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] transition-all border border-white/5">
-          <span class="w-7 text-center font-display font-black text-lg ${i < 3 ? 'text-pink-400' : 'text-zinc-500'}">${i + 1}</span>
-          <img src="${getImg(t.album, t.name)}" alt="${t.name}" class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-sm truncate">${t.name}</div>
-            <div class="text-xs text-zinc-400 truncate">${(t.artists || []).map(a => a.name).join(', ')}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs font-mono text-zinc-400">${formatDuration(t.duration_ms)}</span>
-            ${t.preview_url ? `
-              <button data-preview-id="${t.id}" onclick="togglePreviewAudio('${t.preview_url}', '${t.id}')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-spotify hover:text-black flex items-center justify-center transition-colors cursor-pointer">
-                <i class="fa-solid fa-play text-xs"></i>
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-
-      const gradients = [
-        'from-spotify to-emerald-300',
-        'from-fuchsia-500 to-pink-400',
-        'from-cyan-400 to-blue-500',
-        'from-orange-500 to-amber-300',
-        'from-purple-500 to-indigo-400',
-        'from-rose-500 to-red-400'
-      ];
-      document.getElementById('dash-genres-chart').innerHTML = d.genres.map((g, i) => `
-        <div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
-            <span>${g.name}</span>
-            <span class="text-zinc-300">${g.pct}%</span>
-          </div>
-          <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r ${gradients[i % gradients.length]} rounded-full transition-all duration-700" style="width: ${Math.max(5, g.pct)}%"></div>
-          </div>
-        </div>
-      `).join('');
-
-      updateAudioButtons();
-    }
-
-    /* =========================================================================
-       NAVIGAZIONE & AGGIORNAMENTO PERIODO
-       ========================================================================= */
-    function switchView(view) {
-      state.currentView = view;
-      const storiesEl = document.getElementById('section-stories');
-      const dashEl = document.getElementById('section-dashboard');
-      const btnText = document.getElementById('toggle-view-text');
-      const btnIcon = document.getElementById('toggle-view-icon');
-
-      if (view === 'stories') {
-        storiesEl.classList.remove('hidden');
-        dashEl.classList.add('hidden');
-        btnText.textContent = 'Tutta la classifica';
-        btnIcon.className = 'fa-solid fa-table-list text-spotify';
-        renderCurrentSlide();
-      } else {
-        storiesEl.classList.add('hidden');
-        dashEl.classList.remove('hidden');
-        btnText.textContent = 'Modalità Stories';
-        btnIcon.className = 'fa-solid fa-play text-spotify';
-        renderDashboard();
-      }
-    }
-
-    function updateRangeButtonsUI() {
-      document.querySelectorAll('.range-btn').forEach(btn => {
-        if (btn.getAttribute('data-range') === state.timeRange) {
-          btn.className = 'range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-spotify text-black shadow-md shadow-spotify/20';
-        } else {
-          btn.className = 'range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-zinc-400 hover:text-white';
-        }
-      });
-    }
-
-    async function selectTimeRange(range) {
-      state.timeRange = range;
-      updateRangeButtonsUI();
-      document.getElementById('app-loader').classList.remove('hidden');
-      document.getElementById('section-stories').classList.add('hidden');
-      document.getElementById('section-dashboard').classList.add('hidden');
 
       try {
-        await loadPeriodData(range);
-        state.currentSlide = 0;
-        state.progress = 0;
-        document.getElementById('app-loader').classList.add('hidden');
-        switchView(state.currentView);
-        showToast(`Aggiornato: ${PERIOD_LABELS[range]}`, 'fa-solid fa-bolt text-spotify');
+        if (code) {
+          await exchangeCodeForToken(code);
+        }
+        const token = await getValidToken();
+        if (token) {
+          await loadAllData();
+        }
       } catch (err) {
-        document.getElementById('app-loader').classList.add('hidden');
-        showToast('Errore nel caricamento dati: ' + err.message, 'fa-solid fa-circle-xmark text-rose-400');
+        showError(err.message);
       }
-    }
-
-    async function enterApp(mode) {
-      state.mode = mode;
-      state.dataCache = {};
-      document.getElementById('view-login').classList.add('hidden');
-      document.getElementById('view-app').classList.remove('hidden');
-
-      const badge = document.getElementById('mode-badge');
-      if (mode === 'demo') {
-        state.user = DEMO_USER;
-        badge.textContent = 'Demo';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 uppercase tracking-wider';
-      } else {
-        badge.textContent = 'Live API';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-spotify/20 text-spotify border border-spotify/30 uppercase tracking-wider';
-        try {
-          state.user = await fetchSpotifyEndpoint('https://api.spotify.com/v1/me');
-        } catch (err) {
-          state.user = { display_name: 'Spotify User', images: [] };
-        }
-      }
-
-      document.getElementById('header-user-name').textContent = state.user?.display_name || 'Utente';
-      initProgressBars();
-      state.currentView = 'stories';
-      state.isPlaying = true;
-      updatePlayPauseUI();
-      await selectTimeRange(state.timeRange);
-      startStoryTimer();
-    }
-
-    function returnToEntryScreen() {
-      clearInterval(state.storyTimer);
-      audioEl.pause();
-      state.playingTrackId = null;
-      state.accessToken = null;
-      state.sessionClientId = '';
-      state.dataCache = {};
-
-      // Svuota sempre il campo Client ID per richiedere un inserimento fresco al prossimo accesso
-      document.getElementById('entry-client-id').value = '';
-      document.getElementById('modal-client-id-input').value = '';
-      document.getElementById('modal-client-id').classList.add('hidden');
-      document.getElementById('modal-client-id').classList.remove('flex');
-
-      document.getElementById('view-app').classList.add('hidden');
-      document.getElementById('view-login').classList.remove('hidden');
-      checkEnvironmentSupport();
-    }
-
-    /* =========================================================================
-       MODALE CAMBIA CLIENT ID & EVENT LISTENERS
-       ========================================================================= */
-    function openChangeClientModal() {
-      const modal = document.getElementById('modal-client-id');
-      const input = document.getElementById('modal-client-id-input');
-      input.value = '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeChangeClientModal() {
-      const modal = document.getElementById('modal-client-id');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('redirect-uri-display').textContent = REDIRECT_URI;
-      // Garantisci campo vuoto a ogni caricamento fresco della pagina
-      document.getElementById('entry-client-id').value = '';
-      checkEnvironmentSupport();
-
-      document.getElementById('btn-copy-uri').addEventListener('click', () => {
-        const textArea = document.createElement('textarea');
-        textArea.value = REDIRECT_URI;
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-          document.execCommand('copy');
-          showToast('Redirect URI copiato!', 'fa-solid fa-check text-spotify');
-        } catch (e) {
-          showToast('Impossibile copiare automaticamente.', 'fa-solid fa-circle-exclamation text-amber-400');
-        }
-        document.body.removeChild(textArea);
-      });
-
-      document.getElementById('btn-login-spotify').addEventListener('click', () => {
-        const val = document.getElementById('entry-client-id').value;
-        startSpotifyLoginWithId(val);
-      });
-
-      document.getElementById('entry-client-id').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          startSpotifyLoginWithId(e.target.value);
-        }
-      });
-
-      document.getElementById('btn-demo-mode').addEventListener('click', () => enterApp('demo'));
-
-      // Modale Cambia Client ID dall'app
-      document.getElementById('btn-open-change-client').addEventListener('click', openChangeClientModal);
-      document.getElementById('btn-close-modal-client').addEventListener('click', closeChangeClientModal);
-      document.getElementById('btn-cancel-modal-client').addEventListener('click', closeChangeClientModal);
-      document.getElementById('btn-confirm-modal-client').addEventListener('click', () => {
-        const newId = document.getElementById('modal-client-id-input').value.trim();
-        if (!newId) {
-          showToast('Inserisci un Client ID valido per continuare.', 'fa-solid fa-key text-amber-400');
-          document.getElementById('modal-client-id-input').focus();
-          return;
-        }
-        closeChangeClientModal();
-        startSpotifyLoginWithId(newId);
-      });
-
-      document.querySelectorAll('.range-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectTimeRange(btn.getAttribute('data-range')));
-      });
-
-      document.getElementById('btn-toggle-view').addEventListener('click', () => {
-        switchView(state.currentView === 'stories' ? 'dashboard' : 'stories');
-      });
-      document.getElementById('btn-back-to-stories').addEventListener('click', () => {
-        state.isPlaying = true;
-        updatePlayPauseUI();
-        switchView('stories');
-      });
-
-      document.getElementById('btn-logout').addEventListener('click', returnToEntryScreen);
-
-      document.getElementById('btn-story-prev').addEventListener('click', () => goToSlide(state.currentSlide - 1));
-      document.getElementById('btn-story-next').addEventListener('click', () => goToSlide(state.currentSlide + 1));
-      document.getElementById('story-tap-prev').addEventListener('click', () => goToSlide(state.currentSlide - 1));
-      document.getElementById('story-tap-next').addEventListener('click', () => goToSlide(state.currentSlide + 1));
-      document.getElementById('btn-story-playpause').addEventListener('click', () => {
-        state.isPlaying = !state.isPlaying;
-        updatePlayPauseUI();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !document.getElementById('modal-client-id').classList.contains('hidden')) {
-          closeChangeClientModal();
-          return;
-        }
-        if (state.currentView !== 'stories' || document.getElementById('view-app').classList.contains('hidden')) return;
-        if (e.key === 'ArrowRight') goToSlide(state.currentSlide + 1);
-        else if (e.key === 'ArrowLeft') goToSlide(state.currentSlide - 1);
-        else if (e.key === ' ') {
-          e.preventDefault();
-          state.isPlaying = !state.isPlaying;
-          updatePlayPauseUI();
-        }
-      });
-
-      // Gestione callback OAuth se presente nell'URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const code = urlParams.get('code');
-      const oauthError = urlParams.get('error');
-
-      if (oauthError) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-        showToast('Accesso Spotify annullato o negato: ' + oauthError, 'fa-solid fa-circle-xmark text-rose-400');
-      } else if (code) {
-        const ok = await handleSpotifyCallback(code);
-        if (ok) await enterApp('spotify');
-      }
-    });
+    })();
   </script>
 </body>
 </html>
+
