@@ -24,15 +24,13 @@
           colors: {
             spotify: '#1DB954',
             spotifyLight: '#1ed760',
-            darkBase: '#09090b',
-            darkCard: '#121216',
           },
           animation: {
             'blob': 'blob 10s infinite',
             'float': 'float 4s ease-in-out infinite',
             'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'pop-in': 'popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            'slide-up': 'slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pop-in': 'popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
           },
           keyframes: {
             blob: {
@@ -46,11 +44,11 @@
               '50%': { transform: 'translateY(-10px)' },
             },
             slideUp: {
-              '0%': { opacity: 0, transform: 'translateY(28px)' },
+              '0%': { opacity: 0, transform: 'translateY(24px)' },
               '100%': { opacity: 1, transform: 'translateY(0)' },
             },
             popIn: {
-              '0%': { opacity: 0, transform: 'scale(0.86)' },
+              '0%': { opacity: 0, transform: 'scale(0.88)' },
               '100%': { opacity: 1, transform: 'scale(1)' },
             }
           }
@@ -60,7 +58,6 @@
   </script>
 
   <style>
-    /* Stili globali e scrollbar personalizzata */
     body {
       background-color: #070709;
       color: #ffffff;
@@ -76,13 +73,13 @@
     }
 
     .glass-dark {
-      background: rgba(10, 10, 14, 0.72);
+      background: rgba(10, 10, 14, 0.78);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Gradients stile Spotify Wrapped */
+    /* Sfondi dinamici per le 7 Stories */
     .bg-story-0 { background: radial-gradient(circle at 20% 20%, #7c3aed 0%, #111827 55%, #070709 100%); }
     .bg-story-1 { background: linear-gradient(145deg, #1DB954 0%, #064e3b 45%, #09090b 100%); }
     .bg-story-2 { background: linear-gradient(155deg, #ec4899 0%, #6d28d9 52%, #09090b 100%); }
@@ -91,7 +88,6 @@
     .bg-story-5 { background: linear-gradient(145deg, #a855f7 0%, #ec4899 48%, #f59e0b 100%); }
     .bg-story-6 { background: linear-gradient(160deg, #09090b 0%, #1e1b4b 45%, #064e3b 100%); }
 
-    /* Barra di avanzamento delle Stories */
     .progress-bar-fill {
       height: 100%;
       background: #ffffff;
@@ -100,7 +96,6 @@
       transition: width 0.1s linear;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
@@ -110,26 +105,26 @@
 <body class="font-sans min-h-screen antialiased selection:bg-spotify selection:text-black">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl glass-dark shadow-2xl border border-white/15 flex items-center gap-3 text-sm font-semibold max-w-[90vw]">
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl glass-dark shadow-2xl border border-white/15 flex items-center gap-3 text-sm font-semibold max-w-[92vw]">
     <i id="toast-icon" class="fa-solid fa-circle-info text-spotify"></i>
     <span id="toast-msg">Notifica</span>
   </div>
 
-  <!-- Elemento Audio per anteprime brani Spotify -->
+  <!-- Audio per anteprime brani Spotify -->
   <audio id="preview-audio" preload="none"></audio>
 
-  <!-- ==================== 1. SCHERMATA DI ACCESSO (LOGIN) ==================== -->
+  <!-- ==================== 1. SCHERMATA INIZIALE (ACCESSO + CLIENT ID AD OGNI VISITA) ==================== -->
   <section id="view-login" class="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden">
-    <!-- Sfondo animato con blob vibranti -->
+    <!-- Sfondo animato -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-purple-600/35 rounded-full blur-3xl animate-blob"></div>
       <div class="absolute top-1/3 -right-20 w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-spotify/25 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
       <div class="absolute -bottom-24 left-1/4 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-pink-600/30 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
     </div>
 
-    <div class="relative z-10 w-full max-w-lg glass-dark rounded-[2rem] p-6 sm:p-10 shadow-2xl border border-white/15 animate-slide-up">
-      <!-- Logo -->
-      <div class="flex items-center justify-center gap-3 mb-6">
+    <div class="relative z-10 w-full max-w-xl glass-dark rounded-[2rem] p-6 sm:p-9 shadow-2xl border border-white/15 animate-slide-up">
+      <!-- Logo & Titolo -->
+      <div class="flex items-center justify-center gap-3 mb-5">
         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-spotify via-emerald-400 to-teal-500 flex items-center justify-center shadow-lg shadow-spotify/30 rotate-3">
           <i class="fa-solid fa-wave-square text-black text-2xl"></i>
         </div>
@@ -137,81 +132,90 @@
           <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight leading-none">
             MyWrapped <span class="text-transparent bg-clip-text bg-gradient-to-r from-spotify via-emerald-300 to-pink-400">Live</span>
           </h1>
-          <p class="text-xs text-zinc-400 font-medium mt-1">Il tuo anno musicale, ogni singolo giorno.</p>
+          <p class="text-xs text-zinc-400 font-medium mt-1">Il tuo Wrapped sempre aggiornato, tutto l'anno.</p>
         </div>
       </div>
 
-      <!-- Testo introduttivo -->
-      <p class="text-center text-zinc-300 text-sm sm:text-base leading-relaxed mb-7">
-        Perché aspettare novembre? Scopri i tuoi <strong class="text-white">artisti #1</strong>, le <strong class="text-white">canzoni in loop</strong> e la tua <strong class="text-white">aura musicale</strong> in qualsiasi momento dell'anno.
+      <p class="text-center text-zinc-300 text-sm leading-relaxed mb-6">
+        Controlla i tuoi <strong class="text-white">artisti #1</strong>, i <strong class="text-white">brani più ascoltati</strong> e la tua <strong class="text-white">aura musicale</strong> su 4 settimane, 6 mesi o di sempre senza aspettare novembre.
       </p>
 
-      <!-- Pulsanti principali -->
+      <!-- Avviso ambiente (file:// o iframe sandboxato) -->
+      <div id="env-warning-box" class="hidden mb-5 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs space-y-2">
+        <div class="font-extrabold flex items-center gap-2 text-amber-300">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span id="env-warning-title">Attenzione all'ambiente di esecuzione</span>
+        </div>
+        <p id="env-warning-desc" class="leading-relaxed text-amber-100/90"></p>
+        <p class="text-[11px] text-amber-200/80">
+          Puoi comunque usare subito <strong>Prova la Demo</strong> qui sotto senza alcun limite.
+        </p>
+      </div>
+
+      <!-- Inserimento Client ID richiesto a ogni ingresso -->
+      <div class="bg-black/45 p-4 sm:p-5 rounded-2xl border border-white/10 mb-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="entry-client-id" class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-key text-spotify"></i>
+            Spotify Client ID (richiesto a ogni accesso)
+          </label>
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300">Nuova sessione</span>
+        </div>
+
+        <input
+          id="entry-client-id"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Incolla o digita qui il tuo Spotify Client ID..."
+          class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-spotify font-mono text-xs sm:text-sm transition-colors"
+        />
+
+        <!-- Box Redirect URI -->
+        <div class="pt-1 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-zinc-400 font-semibold">
+            <span>Redirect URI da inserire su Spotify Dashboard:</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <code id="redirect-uri-display" class="flex-1 text-[11px] bg-zinc-950 px-3 py-2 rounded-xl text-emerald-400 border border-white/5 break-all font-mono"></code>
+            <button id="btn-copy-uri" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer" title="Copia Redirect URI">
+              <i class="fa-regular fa-copy mr-1"></i>Copia
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pulsanti Accedi con Spotify & Prova la Demo -->
       <div class="space-y-3">
-        <button id="btn-login-spotify" class="w-full py-4 px-6 rounded-2xl bg-spotify hover:bg-spotifyLight active:scale-[0.98] text-black font-display font-extrabold text-base sm:text-lg transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-3 cursor-pointer">
+        <button id="btn-login-spotify" type="button" class="w-full py-4 px-6 rounded-2xl bg-spotify hover:bg-spotifyLight active:scale-[0.98] text-black font-display font-extrabold text-base sm:text-lg transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-3 cursor-pointer">
           <i class="fa-brands fa-spotify text-2xl"></i>
           Accedi con Spotify
         </button>
 
-        <button id="btn-demo-mode" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 hover:opacity-95 active:scale-[0.98] text-white font-display font-extrabold text-base sm:text-lg transition-all shadow-lg shadow-fuchsia-500/20 flex items-center justify-center gap-3 cursor-pointer">
+        <button id="btn-demo-mode" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 hover:opacity-95 active:scale-[0.98] text-white font-display font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-fuchsia-500/20 flex items-center justify-center gap-3 cursor-pointer">
           <i class="fa-solid fa-sparkles"></i>
           Prova la Demo
         </button>
       </div>
 
-      <!-- Badge stato Client ID pronto -->
-      <div class="mt-5 flex items-center justify-center gap-2 text-xs text-emerald-400 font-semibold">
-        <span class="w-2 h-2 rounded-full bg-spotify animate-pulse"></span>
-        App Spotify già collegata e pronta all'uso
-      </div>
+      <!-- Guida rapida -->
+      <details class="mt-5 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-xs text-zinc-300">
+        <summary class="font-bold text-white cursor-pointer flex items-center gap-2 select-none">
+          <i class="fa-solid fa-circle-question text-spotify"></i>
+          Come ottenere e usare il Client ID su Spotify for Developers
+        </summary>
+        <ol class="mt-2.5 space-y-1.5 list-decimal list-inside text-zinc-400 leading-relaxed">
+          <li>Accedi a <strong class="text-zinc-200">developer.spotify.com/dashboard</strong> e crea una nuova app (spunta <strong class="text-zinc-200">Web API</strong>).</li>
+          <li>In <strong class="text-zinc-200">Settings → Redirect URIs</strong> aggiungi esattamente l'indirizzo mostrato sopra e clicca <strong class="text-zinc-200">Save</strong>.</li>
+          <li>In <strong class="text-zinc-200">Settings → User Management</strong> aggiungi nome ed email del tuo account Spotify se l'app è in modalità Development.</li>
+          <li>Copia il <strong class="text-zinc-200">Client ID</strong>, incollalo nel campo qui sopra e clicca <strong class="text-zinc-200">Accedi con Spotify</strong>.</li>
+        </ol>
+      </details>
 
-      <!-- Pannello discreto opzionale: Verifica Redirect URI / Cambia Client ID -->
-      <div class="mt-5 pt-4 border-t border-white/10">
-        <button id="btn-toggle-config" type="button" class="w-full flex items-center justify-between text-xs font-semibold text-zinc-400 hover:text-white transition-colors py-1 cursor-pointer">
-          <span class="flex items-center gap-2">
-            <i class="fa-solid fa-gear text-zinc-500"></i>
-            Impostazioni avanzate (Redirect URI / Client ID)
-          </span>
-          <i id="config-chevron" class="fa-solid fa-chevron-down transition-transform"></i>
-        </button>
-
-        <div id="config-panel" class="hidden mt-4 space-y-3 text-xs text-zinc-300 bg-black/40 p-4 rounded-2xl border border-white/10">
-          <div class="bg-zinc-900/90 p-3 rounded-xl border border-white/5 space-y-1.5">
-            <p class="font-semibold text-zinc-200 flex items-center gap-1.5">
-              <i class="fa-solid fa-link text-spotify"></i> Redirect URI rilevato automaticamente:
-            </p>
-            <div class="flex items-center gap-2">
-              <code id="redirect-uri-display" class="flex-1 text-[11px] bg-black px-2.5 py-1.5 rounded-lg text-emerald-400 break-all font-mono"></code>
-              <button id="btn-copy-uri" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold shrink-0 cursor-pointer" title="Copia Redirect URI">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-            <p class="text-[11px] text-zinc-400 leading-relaxed">
-              Verifica che questo esatto URL sia presente tra i <strong>Redirect URIs</strong> nella Dashboard di Spotify Developer.
-            </p>
-          </div>
-
-          <div>
-            <label for="input-client-id" class="block font-semibold text-zinc-200 mb-1.5">Client ID attivo (preconfigurato)</label>
-            <input id="input-client-id" type="text" placeholder="Inserisci Client ID" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-spotify font-mono text-xs" />
-          </div>
-
-          <div class="flex gap-2">
-            <button id="btn-save-client-id" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors cursor-pointer">
-              Aggiorna Client ID
-            </button>
-            <button id="btn-reset-client-id" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-300 font-semibold transition-colors cursor-pointer" title="Ripristina quello predefinito">
-              Reset
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Footer badge -->
-      <div class="mt-6 flex items-center justify-center gap-4 text-[11px] text-zinc-500 font-medium">
+      <div class="mt-5 flex items-center justify-center gap-4 text-[11px] text-zinc-500 font-medium">
         <span><i class="fa-solid fa-shield-halved text-spotify mr-1"></i>OAuth 2.0 PKCE</span>
         <span>•</span>
-        <span><i class="fa-solid fa-bolt text-amber-400 mr-1"></i>Sempre Aggiornato</span>
+        <span><i class="fa-solid fa-key mr-1 text-amber-400"></i>Client ID Fresh ad ogni visita</span>
       </div>
     </div>
   </section>
@@ -221,7 +225,7 @@
     <!-- Top Bar Persistente -->
     <header class="sticky top-0 z-40 glass-dark border-b border-white/10">
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand & User -->
+        <!-- Brand & Utente -->
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-spotify to-teal-500 flex items-center justify-center text-black font-black shadow-md shadow-spotify/20">
             <i class="fa-solid fa-wave-square"></i>
@@ -237,24 +241,28 @@
 
         <!-- Selettore Temporale -->
         <div class="flex items-center bg-black/50 p-1 rounded-2xl border border-white/10 order-3 w-full sm:w-auto sm:order-2 justify-between sm:justify-center">
-          <button data-range="short_term" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          <button data-range="short_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
             4 settimane
           </button>
-          <button data-range="medium_term" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          <button data-range="medium_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
             6 mesi
           </button>
-          <button data-range="long_term" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          <button data-range="long_term" type="button" class="range-btn flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
             Di sempre
           </button>
         </div>
 
-        <!-- Azioni (Toggle Vista + Logout) -->
+        <!-- Azioni: Cambia Client ID + Toggle Vista + Esci -->
         <div class="flex items-center gap-2 order-2 sm:order-3">
-          <button id="btn-toggle-view" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+          <button id="btn-open-change-client" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Cambia o reinserisci Client ID">
+            <i class="fa-solid fa-key text-amber-400"></i>
+            <span class="hidden md:inline">Cambia Client ID</span>
+          </button>
+          <button id="btn-toggle-view" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
             <i id="toggle-view-icon" class="fa-solid fa-table-list text-spotify"></i>
             <span id="toggle-view-text" class="hidden sm:inline">Tutta la classifica</span>
           </button>
-          <button id="btn-logout" title="Esci" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 text-zinc-400 flex items-center justify-center transition-all cursor-pointer">
+          <button id="btn-logout" type="button" title="Esci alla schermata iniziale" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 text-zinc-400 flex items-center justify-center transition-all cursor-pointer">
             <i class="fa-solid fa-right-from-bracket text-sm"></i>
           </button>
         </div>
@@ -271,51 +279,46 @@
     <main id="section-stories" class="flex-1 flex flex-col items-center justify-center p-3 sm:p-6">
       <div class="relative w-full max-w-[430px] h-[78vh] min-h-[580px] max-h-[820px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/15 bg-black flex flex-col select-none">
 
-        <!-- Barre di avanzamento cliccabili in alto -->
-        <div id="story-progress-container" class="absolute top-3 left-3 right-3 z-30 flex gap-1.5">
-          <!-- Generate via JS -->
-        </div>
+        <!-- Barre di avanzamento cliccabili -->
+        <div id="story-progress-container" class="absolute top-3 left-3 right-3 z-30 flex gap-1.5"></div>
 
-        <!-- Controlli superiori inside Story (Periodo + Play/Pause) -->
+        <!-- Controlli superiori inside Story -->
         <div class="absolute top-7 left-4 right-4 z-30 flex items-center justify-between">
           <div class="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
             <span class="w-2 h-2 rounded-full bg-spotify animate-pulse"></span>
             <span id="story-period-label" class="text-[11px] font-bold text-white/90">Ultime 4 settimane</span>
           </div>
-          <button id="btn-story-playpause" class="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" title="Pausa / Play">
+          <button id="btn-story-playpause" type="button" class="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" title="Pausa / Play">
             <i id="story-playpause-icon" class="fa-solid fa-pause text-xs"></i>
           </button>
         </div>
 
-        <!-- Zone cliccabili laterali per navigare (avanti / indietro) -->
+        <!-- Zone cliccabili laterali -->
         <div id="story-tap-prev" class="absolute inset-y-16 left-0 w-1/4 z-20 cursor-pointer" title="Slide precedente"></div>
         <div id="story-tap-next" class="absolute inset-y-16 right-0 w-1/4 z-20 cursor-pointer" title="Slide successiva"></div>
 
         <!-- Contenuto dinamico della Slide -->
-        <div id="story-stage" class="flex-1 relative overflow-y-auto overflow-x-hidden flex flex-col justify-center p-6 pt-16 pb-16 transition-all duration-500">
-          <!-- Renderizzato dinamicamente da JS -->
-        </div>
+        <div id="story-stage" class="flex-1 relative overflow-y-auto overflow-x-hidden flex flex-col justify-center p-6 pt-16 pb-16 transition-all duration-500"></div>
 
-        <!-- Frecce di navigazione in basso -->
+        <!-- Controlli in basso -->
         <div class="absolute bottom-3 left-4 right-4 z-30 flex items-center justify-between">
-          <button id="btn-story-prev" class="px-3.5 py-2 rounded-xl bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/10 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
+          <button id="btn-story-prev" type="button" class="px-3.5 py-2 rounded-xl bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/10 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
             <i class="fa-solid fa-chevron-left"></i> Indietro
           </button>
           <span id="story-counter" class="text-[11px] font-bold text-white/70 bg-black/35 px-2.5 py-1 rounded-full">1 / 7</span>
-          <button id="btn-story-next" class="px-3.5 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-lg cursor-pointer">
+          <button id="btn-story-next" type="button" class="px-3.5 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-lg cursor-pointer">
             Avanti <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
       </div>
 
       <p class="mt-3 text-[11px] text-zinc-500 text-center">
-        Suggerimento: clicca sulle barre in alto, sui lati della card o usa le frecce <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">→</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">Spazio</kbd>.
+        Clicca sulle barre in alto, sui lati della card oppure usa <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">→</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">Spazio</kbd>.
       </p>
     </main>
 
     <!-- ==================== 2B. VISTA DASHBOARD COMPLETA ==================== -->
     <main id="section-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 animate-slide-up">
-      <!-- Intestazione Dashboard -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span id="dash-period-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-spotify/15 text-spotify border border-spotify/30 text-xs font-bold mb-2">
@@ -324,42 +327,31 @@
           <h2 class="font-display font-black text-2xl sm:text-4xl tracking-tight">La tua Classifica Completa</h2>
           <p class="text-zinc-400 text-sm mt-1">Esplora i tuoi Top 10 artisti, i Top 10 brani e l'analisi dei tuoi generi musicali.</p>
         </div>
-        <button id="btn-back-to-stories" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-spotify to-emerald-400 text-black font-display font-extrabold text-sm hover:opacity-95 transition-all shadow-lg shadow-spotify/20 flex items-center justify-center gap-2 cursor-pointer shrink-0">
+        <button id="btn-back-to-stories" type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-spotify to-emerald-400 text-black font-display font-extrabold text-sm hover:opacity-95 transition-all shadow-lg shadow-spotify/20 flex items-center justify-center gap-2 cursor-pointer shrink-0">
           <i class="fa-solid fa-play"></i> Rivedi Stories
         </button>
       </div>
 
-      <!-- Statistiche Veloci -->
-      <div id="dash-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <!-- Popolate via JS -->
-      </div>
+      <div id="dash-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
-      <!-- Griglia Top 10 Artisti & Top 10 Brani -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Top 10 Artisti -->
         <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
           <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5 mb-5">
             <span class="w-8 h-8 rounded-xl bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></span>
             Top 10 Artisti
           </h3>
-          <div id="dash-top-artists" class="space-y-3">
-            <!-- Popolato via JS -->
-          </div>
+          <div id="dash-top-artists" class="space-y-3"></div>
         </div>
 
-        <!-- Top 10 Brani -->
         <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
           <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5 mb-5">
             <span class="w-8 h-8 rounded-xl bg-spotify/20 text-spotify flex items-center justify-center"><i class="fa-solid fa-music"></i></span>
             Top 10 Brani
           </h3>
-          <div id="dash-top-tracks" class="space-y-3">
-            <!-- Popolato via JS -->
-          </div>
+          <div id="dash-top-tracks" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- Analisi Generi Musicali -->
       <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-white/10">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <h3 class="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5">
@@ -370,19 +362,50 @@
             Aura: Energica & Elettronica
           </div>
         </div>
-        <div id="dash-genres-chart" class="space-y-3.5">
-          <!-- Popolato via JS -->
-        </div>
+        <div id="dash-genres-chart" class="space-y-3.5"></div>
       </div>
     </main>
+  </div>
+
+  <!-- ==================== MODALE CAMBIA / REINSERISCI CLIENT ID ==================== -->
+  <div id="modal-client-id" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md glass-dark rounded-3xl p-6 border border-white/15 shadow-2xl space-y-4 animate-pop-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-key text-amber-400"></i>
+          Cambia o reinserisci Client ID
+        </h3>
+        <button id="btn-close-modal-client" type="button" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center cursor-pointer" title="Chiudi">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Inserisci un nuovo Spotify Client ID e avvia subito un nuovo accesso OAuth con il tuo account Spotify.
+      </p>
+      <input
+        id="modal-client-id-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Incolla qui il Client ID Spotify..."
+        class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-spotify font-mono text-xs sm:text-sm"
+      />
+      <div class="flex gap-2.5 pt-1">
+        <button id="btn-cancel-modal-client" type="button" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">
+          Annulla
+        </button>
+        <button id="btn-confirm-modal-client" type="button" class="flex-1 py-3 rounded-xl bg-spotify hover:bg-spotifyLight text-black text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-brands fa-spotify text-base"></i> Salva e Accedi
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== SCRIPT APPLICAZIONE ==================== -->
   <script>
     /* =========================================================================
-       CONFIGURAZIONE & STATO GLOBALE
+       CONFIGURAZIONE & STATO (NESSUN AUTO-RESTORE DEL CLIENT ID ALL'AVVIO)
        ========================================================================= */
-    const DEFAULT_CLIENT_ID = '5a4c54af9695437f9e331794bf8369bb';
     const REDIRECT_URI = window.location.origin + window.location.pathname;
     const SCOPES = 'user-read-private user-read-email user-top-read';
     const STORY_DURATION_MS = 6500;
@@ -398,7 +421,7 @@
       mode: 'demo', // 'demo' | 'spotify'
       timeRange: 'short_term',
       accessToken: null,
-      clientId: localStorage.getItem('mywrapped_client_id') || DEFAULT_CLIENT_ID,
+      sessionClientId: '', // Popolato solo dall'input utente o durante il callback OAuth
       user: null,
       dataCache: {},
       currentView: 'stories',
@@ -509,7 +532,7 @@
       document.getElementById('toast-icon').className = iconClass;
       toast.classList.remove('hidden');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.classList.add('hidden'), 3500);
+      toast._t = setTimeout(() => toast.classList.add('hidden'), 3600);
     }
 
     function formatDuration(ms) {
@@ -529,6 +552,36 @@
         return obj.images[0].url;
       }
       return mkImg('27272a', '1DB954', fallbackText);
+    }
+
+    function checkEnvironmentSupport() {
+      const isFileProtocol = window.location.protocol === 'file:';
+      let isSandboxedIframe = false;
+      try {
+        isSandboxedIframe = window.self !== window.top;
+      } catch (e) {
+        isSandboxedIframe = true;
+      }
+      const hasCryptoSubtle = !!(window.crypto && window.crypto.subtle);
+
+      const box = document.getElementById('env-warning-box');
+      const title = document.getElementById('env-warning-title');
+      const desc = document.getElementById('env-warning-desc');
+
+      if (isFileProtocol || !hasCryptoSubtle) {
+        title.textContent = 'Accesso diretto da file (file://) non supportato da Spotify PKCE';
+        desc.textContent = 'Per accedere con Spotify devi aprire la pagina tramite un server locale (es. http://127.0.0.1:5500/index.html) o un indirizzo HTTPS pubblico, non con doppio click sul file.';
+        box.classList.remove('hidden');
+        return { okForOAuth: false, reason: 'file_or_no_crypto' };
+      }
+
+      if (isSandboxedIframe) {
+        title.textContent = 'Pagina aperta dentro un iframe';
+        desc.textContent = 'Se il login con Spotify viene bloccato dall\'iframe, apri questa pagina direttamente nella sua scheda browser principale.';
+        box.classList.remove('hidden');
+      }
+
+      return { okForOAuth: true, reason: null };
     }
 
     function computeGenresAndAura(artists) {
@@ -585,33 +638,56 @@
         .replace(/\//g, '_');
     }
 
-    async function startSpotifyLogin() {
-      const clientId = (state.clientId || DEFAULT_CLIENT_ID).trim();
-      const codeVerifier = generateRandomString(64);
-      const hashed = await sha256(codeVerifier);
-      const codeChallenge = base64encode(hashed);
+    async function startSpotifyLoginWithId(rawClientId) {
+      const env = checkEnvironmentSupport();
+      if (!env.okForOAuth) {
+        showToast('Apri la pagina su http://127.0.0.1 o HTTPS per usare il login Spotify.', 'fa-solid fa-triangle-exclamation text-amber-400');
+        return;
+      }
 
-      localStorage.setItem('mywrapped_code_verifier', codeVerifier);
-      localStorage.setItem('mywrapped_client_id', clientId);
+      const clientId = (rawClientId || '').trim();
+      if (!clientId) {
+        showToast('Inserisci prima il tuo Spotify Client ID.', 'fa-solid fa-key text-amber-400');
+        document.getElementById('entry-client-id').focus();
+        return;
+      }
 
-      const authUrl = new URL('https://accounts.spotify.com/authorize');
-      authUrl.search = new URLSearchParams({
-        response_type: 'code',
-        client_id: clientId,
-        scope: SCOPES,
-        code_challenge_method: 'S256',
-        code_challenge: codeChallenge,
-        redirect_uri: REDIRECT_URI,
-      }).toString();
+      try {
+        const codeVerifier = generateRandomString(64);
+        const hashed = await sha256(codeVerifier);
+        const codeChallenge = base64encode(hashed);
 
-      window.location.href = authUrl.toString();
+        // Salviamo temporaneamente solo per completare il redirect di ritorno PKCE
+        sessionStorage.setItem('mywrapped_pkce_verifier', codeVerifier);
+        sessionStorage.setItem('mywrapped_pkce_client_id', clientId);
+
+        const authUrl = new URL('https://accounts.spotify.com/authorize');
+        authUrl.search = new URLSearchParams({
+          response_type: 'code',
+          client_id: clientId,
+          scope: SCOPES,
+          code_challenge_method: 'S256',
+          code_challenge: codeChallenge,
+          redirect_uri: REDIRECT_URI,
+        }).toString();
+
+        window.location.href = authUrl.toString();
+      } catch (err) {
+        console.error(err);
+        showToast('Impossibile avviare il login PKCE: ' + err.message, 'fa-solid fa-circle-xmark text-rose-400');
+      }
     }
 
     async function handleSpotifyCallback(code) {
-      const codeVerifier = localStorage.getItem('mywrapped_code_verifier');
-      const clientId = localStorage.getItem('mywrapped_client_id') || DEFAULT_CLIENT_ID;
-      if (!codeVerifier) {
-        showToast('Sessione OAuth scaduta. Riprova ad accedere.', 'fa-solid fa-circle-xmark text-rose-400');
+      const codeVerifier = sessionStorage.getItem('mywrapped_pkce_verifier');
+      const clientId = sessionStorage.getItem('mywrapped_pkce_client_id');
+
+      // Puliamo subito i dati PKCE temporanei dal sessionStorage
+      sessionStorage.removeItem('mywrapped_pkce_verifier');
+      sessionStorage.removeItem('mywrapped_pkce_client_id');
+
+      if (!codeVerifier || !clientId) {
+        showToast('Sessione OAuth non trovata. Inserisci il Client ID e riprova.', 'fa-solid fa-circle-xmark text-rose-400');
         return false;
       }
 
@@ -628,14 +704,18 @@
           }),
         });
         const data = await res.json();
-        if (!res.ok || !data.access_token) throw new Error(data.error_description || 'Token non ricevuto');
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || 'Token non ricevuto');
+        }
 
         state.accessToken = data.access_token;
+        state.sessionClientId = clientId;
         state.mode = 'spotify';
         window.history.replaceState({}, document.title, window.location.pathname);
         return true;
       } catch (err) {
         console.error(err);
+        window.history.replaceState({}, document.title, window.location.pathname);
         showToast('Errore di accesso Spotify: ' + err.message, 'fa-solid fa-circle-xmark text-rose-400');
         return false;
       }
@@ -645,7 +725,7 @@
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${state.accessToken}` }
       });
-      if (!res.ok) throw new Error(`API Spotify ${res.status}`);
+      if (!res.ok) throw new Error(`API Spotify (${res.status})`);
       return res.json();
     }
 
@@ -765,7 +845,7 @@
       const stage = document.getElementById('story-stage');
       const d = state.dataCache[state.timeRange];
       if (!d || !d.artists.length) {
-        stage.innerHTML = `<div class="text-center text-zinc-300">Nessun dato disponibile per questo periodo.</div>`;
+        stage.innerHTML = `<div class="text-center text-zinc-300 text-sm">Nessun dato di ascolto disponibile per questo periodo.</div>`;
         return;
       }
 
@@ -775,7 +855,7 @@
       stage.className = `flex-1 relative overflow-y-auto overflow-x-hidden flex flex-col justify-center p-6 pt-16 pb-16 transition-all duration-500 bg-story-${state.currentSlide}`;
 
       const topArtist = d.artists[0];
-      const topTrack = d.tracks[0];
+      const topTrack = d.tracks[0] || { name: 'Brano Top', artists: [{ name: 'Artista' }], album: { images: [] }, duration_ms: 0 };
       const userName = state.user?.display_name || 'Amico';
       const userAvatar = getImg(state.user, userName[0]);
 
@@ -795,7 +875,7 @@
               </h2>
             </div>
             <p class="text-sm text-white/80 max-w-xs mx-auto leading-relaxed">
-              Abbiamo analizzato i tuoi ascolti più recenti per raccontarti chi ha dominato le tue cuffie.
+              Abbiamo analizzato i tuoi ascolti per mostrarti chi ha dominato le tue cuffie in questo periodo.
             </p>
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-bold animate-float">
               <i class="fa-solid fa-headphones text-spotify"></i> Pronto? Scorriamo!
@@ -819,7 +899,7 @@
               </div>
             </div>
             <p class="text-sm text-white/85 max-w-xs mx-auto">
-              Nessuno ti ha fatto compagnia quanto <strong>${topArtist.name}</strong> in questo periodo.
+              Nessuno ti ha accompagnato quanto <strong>${topArtist.name}</strong> in questo periodo.
             </p>
           </div>
         `;
@@ -957,7 +1037,7 @@
               </div>
             </div>
 
-            <button onclick="switchView('dashboard')" class="w-full py-3.5 rounded-2xl bg-spotify hover:bg-spotifyLight text-black font-display font-extrabold text-sm transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" onclick="switchView('dashboard')" class="w-full py-3.5 rounded-2xl bg-spotify hover:bg-spotifyLight text-black font-display font-extrabold text-sm transition-all shadow-lg shadow-spotify/25 flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-table-list"></i> Torna alla Dashboard
             </button>
           </div>
@@ -1111,6 +1191,7 @@
 
     async function enterApp(mode) {
       state.mode = mode;
+      state.dataCache = {};
       document.getElementById('view-login').classList.add('hidden');
       document.getElementById('view-app').classList.remove('hidden');
 
@@ -1138,32 +1219,48 @@
       startStoryTimer();
     }
 
+    function returnToEntryScreen() {
+      clearInterval(state.storyTimer);
+      audioEl.pause();
+      state.playingTrackId = null;
+      state.accessToken = null;
+      state.sessionClientId = '';
+      state.dataCache = {};
+
+      // Svuota sempre il campo Client ID per richiedere un inserimento fresco al prossimo accesso
+      document.getElementById('entry-client-id').value = '';
+      document.getElementById('modal-client-id-input').value = '';
+      document.getElementById('modal-client-id').classList.add('hidden');
+      document.getElementById('modal-client-id').classList.remove('flex');
+
+      document.getElementById('view-app').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+      checkEnvironmentSupport();
+    }
+
     /* =========================================================================
-       EVENT LISTENERS & INIZIALIZZAZIONE
+       MODALE CAMBIA CLIENT ID & EVENT LISTENERS
        ========================================================================= */
+    function openChangeClientModal() {
+      const modal = document.getElementById('modal-client-id');
+      const input = document.getElementById('modal-client-id-input');
+      input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeChangeClientModal() {
+      const modal = document.getElementById('modal-client-id');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('redirect-uri-display').textContent = REDIRECT_URI;
-      document.getElementById('input-client-id').value = state.clientId;
-
-      document.getElementById('btn-toggle-config').addEventListener('click', () => {
-        document.getElementById('config-panel').classList.toggle('hidden');
-        document.getElementById('config-chevron').classList.toggle('rotate-180');
-      });
-
-      document.getElementById('btn-save-client-id').addEventListener('click', () => {
-        const val = document.getElementById('input-client-id').value.trim();
-        state.clientId = val || DEFAULT_CLIENT_ID;
-        localStorage.setItem('mywrapped_client_id', state.clientId);
-        document.getElementById('input-client-id').value = state.clientId;
-        showToast('Client ID aggiornato!', 'fa-solid fa-check text-spotify');
-      });
-
-      document.getElementById('btn-reset-client-id').addEventListener('click', () => {
-        state.clientId = DEFAULT_CLIENT_ID;
-        localStorage.removeItem('mywrapped_client_id');
-        document.getElementById('input-client-id').value = DEFAULT_CLIENT_ID;
-        showToast('Ripristinato Client ID predefinito.', 'fa-solid fa-rotate-left text-spotify');
-      });
+      // Garantisci campo vuoto a ogni caricamento fresco della pagina
+      document.getElementById('entry-client-id').value = '';
+      checkEnvironmentSupport();
 
       document.getElementById('btn-copy-uri').addEventListener('click', () => {
         const textArea = document.createElement('textarea');
@@ -1179,8 +1276,33 @@
         document.body.removeChild(textArea);
       });
 
-      document.getElementById('btn-login-spotify').addEventListener('click', startSpotifyLogin);
+      document.getElementById('btn-login-spotify').addEventListener('click', () => {
+        const val = document.getElementById('entry-client-id').value;
+        startSpotifyLoginWithId(val);
+      });
+
+      document.getElementById('entry-client-id').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          startSpotifyLoginWithId(e.target.value);
+        }
+      });
+
       document.getElementById('btn-demo-mode').addEventListener('click', () => enterApp('demo'));
+
+      // Modale Cambia Client ID dall'app
+      document.getElementById('btn-open-change-client').addEventListener('click', openChangeClientModal);
+      document.getElementById('btn-close-modal-client').addEventListener('click', closeChangeClientModal);
+      document.getElementById('btn-cancel-modal-client').addEventListener('click', closeChangeClientModal);
+      document.getElementById('btn-confirm-modal-client').addEventListener('click', () => {
+        const newId = document.getElementById('modal-client-id-input').value.trim();
+        if (!newId) {
+          showToast('Inserisci un Client ID valido per continuare.', 'fa-solid fa-key text-amber-400');
+          document.getElementById('modal-client-id-input').focus();
+          return;
+        }
+        closeChangeClientModal();
+        startSpotifyLoginWithId(newId);
+      });
 
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => selectTimeRange(btn.getAttribute('data-range')));
@@ -1195,14 +1317,7 @@
         switchView('stories');
       });
 
-      document.getElementById('btn-logout').addEventListener('click', () => {
-        clearInterval(state.storyTimer);
-        audioEl.pause();
-        state.accessToken = null;
-        state.dataCache = {};
-        document.getElementById('view-app').classList.add('hidden');
-        document.getElementById('view-login').classList.remove('hidden');
-      });
+      document.getElementById('btn-logout').addEventListener('click', returnToEntryScreen);
 
       document.getElementById('btn-story-prev').addEventListener('click', () => goToSlide(state.currentSlide - 1));
       document.getElementById('btn-story-next').addEventListener('click', () => goToSlide(state.currentSlide + 1));
@@ -1214,6 +1329,10 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('modal-client-id').classList.contains('hidden')) {
+          closeChangeClientModal();
+          return;
+        }
         if (state.currentView !== 'stories' || document.getElementById('view-app').classList.contains('hidden')) return;
         if (e.key === 'ArrowRight') goToSlide(state.currentSlide + 1);
         else if (e.key === 'ArrowLeft') goToSlide(state.currentSlide - 1);
@@ -1224,9 +1343,15 @@
         }
       });
 
+      // Gestione callback OAuth se presente nell'URL
       const urlParams = new URLSearchParams(window.location.search);
       const code = urlParams.get('code');
-      if (code) {
+      const oauthError = urlParams.get('error');
+
+      if (oauthError) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+        showToast('Accesso Spotify annullato o negato: ' + oauthError, 'fa-solid fa-circle-xmark text-rose-400');
+      } else if (code) {
         const ok = await handleSpotifyCallback(code);
         if (ok) await enterApp('spotify');
       }
